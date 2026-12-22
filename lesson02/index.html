@@ -4,26 +4,676 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>第2回 自分マネジメント｜準備中</title>
+<title>第2回 自分マネジメント｜オンデマンド学習ページ</title>
 <link rel="stylesheet" href="../js/gate.css">
 <script src="../js/gate.js"></script>
+<script src="../js/media-config.js"></script>
 <style>
-body{margin:0;font-family:'Yu Gothic','Hiragino Kaku Gothic ProN',Meiryo,sans-serif;color:#3d3128;background:#f6efe7;line-height:1.85}
-main{width:min(100% - 32px,720px);margin:auto;padding:64px 0}
-h1{font-family:'Yu Mincho','Hiragino Mincho ProN',serif;font-size:clamp(24px,4vw,34px);line-height:1.4}
+:root{font-family:'Yu Gothic','Hiragino Kaku Gothic ProN',Meiryo,sans-serif;color:#3d3128;background:#f6efe7;--ink:#3d3128;--accent:#9b5433;--soft:#fcf5ec;--line:#dfcdbd;--muted:#786a5d;--paper:#fffdf9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;line-height:1.85}
 a{color:#864e31}
-.panel{background:#fffdf9;border:1px solid #dfcdbd;border-radius:8px;padding:24px}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid #557a85;outline-offset:3px}
+.skip{position:fixed;top:-80px;left:8px;background:#fff;padding:10px 14px;z-index:20}
+.skip:focus{top:8px}
+header.top{background:#fcf5ed;border-top:7px solid #cc8c65;border-bottom:1px solid var(--line)}
+.top-inner,main{width:min(100% - 32px,1040px);margin:auto}
+.top-inner{padding:22px 0 20px}
+.eyebrow{margin:0 0 4px;color:var(--accent);font-weight:700;font-size:14px}
+.nowrap{white-space:nowrap}
+h1{font-family:'Yu Mincho','Hiragino Mincho ProN',serif;font-size:clamp(26px,4.4vw,40px);line-height:1.35;margin:0;letter-spacing:.03em}
+.course{margin:6px 0 0;color:var(--muted);font-size:14px}
+main{padding-bottom:56px}
+.review-note{margin:16px 0 0;font-size:13px;color:var(--muted)}
+.player-wrap{margin-top:18px;background:#1d1713;border-radius:8px;overflow:hidden;box-shadow:0 10px 28px #4d2e1426}
+video[hidden]{display:none}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.video-status{margin:8px 2px 0;min-height:1.5em;font-size:14px;color:var(--muted)}
+section{margin-top:36px}
+h2{font-size:clamp(21px,3vw,26px);line-height:1.45;margin:0 0 14px;padding-bottom:8px;border-bottom:3px solid #cc8c65}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:20px 22px}
+.chapter-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chapter-list button{width:100%;display:grid;grid-template-columns:2.2em 5.4em minmax(0,1fr);align-items:center;gap:8px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;line-height:1.5}
+.chapter-list button:hover{background:#f5e6d7;border-color:#c9a98f}
+.chapter-list button[aria-current="true"]{background:#f4e1d0;border-color:#a65f3b}
+.ch-no{font-weight:700;color:var(--accent)}
+.ch-time{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+.hint{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.chapter{background:var(--paper);border:1px solid var(--line);border-top:8px solid #9d5b3b;border-radius:6px;padding:22px 26px 24px;margin:0 0 22px;scroll-margin-top:16px}
+.chapter-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 18px;margin-bottom:12px}
+.chapter h3{font-size:21px;line-height:1.5;margin:0}
+.seek{border:1px solid #a96844;background:#fff8ef;border-radius:5px;padding:4px 12px;font-size:14px;font-weight:700;color:#864e31;font-variant-numeric:tabular-nums}
+.seek:hover{background:#f4e1d0}
+.chapter-body{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.chapter-body.has-slide{grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:start}
+.slide-stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+.summary p{margin:0 0 14px}
+.summary p:last-child{margin-bottom:0}
+.summary strong{color:#5a3422}
+.summary h4{font-size:17px;margin:20px 0 8px}
+.summary ol,.summary ul{margin:0 0 14px;padding-left:1.4em}
+.summary li{margin:0 0 6px}
+.summary li ul{margin:4px 0 0}
+.summary details{margin:4px 0 14px}
+.summary details > summary{cursor:pointer;display:inline-block;font-size:15px;font-weight:700;color:var(--accent);padding:4px 0 6px;list-style:none;border-bottom:1px solid #d7b293;line-height:1.6}
+.summary details > summary::-webkit-details-marker{display:none}
+.summary details > summary .expand-label::after{content:' ＋';padding-left:4px}
+.summary details > summary .collapse-label{display:none}
+.summary details > summary .collapse-label::after{content:' −';padding-left:4px}
+.summary details[open] > summary .expand-label{display:none}
+.summary details[open] > summary .collapse-label{display:inline}
+.expanded-copy{margin-top:14px;border-left:3px solid #ead8c8;padding-left:14px}
+.collapse-end{margin-top:4px;border:0;background:none;padding:4px 0;font-size:15px;font-weight:700;color:var(--accent);border-bottom:1px solid #d7b293}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+figure{margin:0}
+.thumb{display:block;width:100%;padding:0;border:1px solid #e5d8ca;border-radius:5px;background:#fff;overflow:hidden;position:relative;line-height:0}
+.thumb img{display:block;width:100%;height:auto}
+.enlarge{position:absolute;right:6px;bottom:6px;background:#70543dea;color:#fff;font-size:12px;padding:3px 7px;border-radius:3px;line-height:1.5}
+figcaption{font-size:12px;color:#9a836d;margin-top:6px;line-height:1.5}
+.guide{margin-top:18px;background:#f8efe4;border-left:5px solid #b97852;border-radius:4px;padding:12px 16px}
+.guide h4{margin:0 0 6px;font-size:15px;color:#7e462c}
+.guide p,.guide ul{margin:0}
+.guide ul{padding-left:1.3em}
+.flow{margin:0;padding-left:1.5em}
+.flow li{margin:0 0 8px}
+.work-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.work-links a{display:inline-block;background:#fff8ef;border:1px solid #a96844;border-radius:5px;padding:6px 12px;text-decoration:none;font-weight:700;font-size:14px}
+.sentence{background:#fff8ef;border:1px solid var(--line);border-radius:5px;padding:8px 12px;margin:6px 0 12px}
+.sentence-label{font-weight:700}
+.log-note{margin:16px 0 0}
+dialog{width:min(1200px,96vw);max-height:94vh;border:0;border-radius:8px;padding:0;background:#fffaf3;color:var(--ink);box-shadow:0 20px 100px #0005;overflow:auto}
+dialog[open]{display:flex;flex-direction:column}
+.dialog-bar{flex-shrink:0}
+dialog::backdrop{background:#2c2319d9}
+.dialog-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px}
+.dialog-bar p{margin:0;font-weight:700;line-height:1.5}
+.close{border:1px solid #d9c3ae;border-radius:4px;padding:6px 12px;background:#fff;white-space:nowrap}
+.image-scroll{overflow:auto;padding:0 12px 12px}
+.image-scroll img{display:block;width:100%;height:auto}
+.dialog-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.dialog-actions a{font-size:14px;white-space:nowrap}
+footer{width:min(100% - 32px,1040px);margin:auto;border-top:1px solid var(--line);padding:18px 0 28px;color:var(--muted);font-size:13px}
+.back-to-list{margin:14px 0 0}
+.back-to-list a{display:inline-block;font-weight:700;font-size:15px}
+footer .back-to-list{margin:0 0 8px}
+.lesson-nav{margin:34px 0 8px;display:grid;gap:14px}
+.lesson-nav .panel{display:grid;gap:8px}
+.lesson-nav h2{font-size:20px;margin:0}
+.next-link{display:inline-block;justify-self:start;background:#9b5e3b;color:#fff;border-radius:5px;padding:8px 16px;text-decoration:none;font-weight:700}
+.next-link:hover{background:#7f462c}
+.next-preparing{display:inline-block;justify-self:start;font-weight:700;color:#6d5b4c;background:#efe4d8;border:1px solid #dcc9b6;border-radius:999px;padding:4px 14px}
+.lesson-nav .booking-link{display:inline-block;justify-self:start;background:#fff;color:#864e31;border:2px solid #9b5e3b;border-radius:5px;padding:6px 14px;text-decoration:none;font-weight:700}
+
+@media(max-width:760px){
+ h1{font-size:25px}
+ .dialog-bar{flex-wrap:wrap;padding:10px 12px}
+ .dialog-bar p{flex:1 1 100%}
+ .dialog-actions{width:100%;justify-content:space-between}
+ .top-inner,main,footer{width:min(100% - 24px,1040px)}
+ .chapter-list{grid-template-columns:1fr}
+ .chapter-list button{grid-template-columns:2em 4.8em minmax(0,1fr);padding:9px 10px}
+ .chapter{padding:18px 16px 20px}
+ .chapter-body.has-slide{grid-template-columns:minmax(0,1fr)}
+ figure{max-width:420px}
+ .panel{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<main>
-  <div class="panel">
-    <p>第2回</p>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+  <div class="top-inner">
+    <p class="eyebrow">第2回</p>
     <h1>自分マネジメント</h1>
-    <p>第2回の学習ページは準備中です。公開したら、学習ページの一覧に追加します。</p>
-    <p><a href="../learn/index.html">学習ページの一覧へ戻る</a></p>
-    <p><a href="../lesson01/index.html">第1回の学習ページへ</a></p>
+    <p class="course">人を動かす立場になった人のための やわらかロジカルシンキング</p>
+    <p class="back-to-list"><a href="../learn/index.html">← 学習ページの一覧へ戻る</a></p>
   </div>
+</header>
+
+<main id="main">
+  <section aria-label="講義動画" id="video-section">
+    <div class="player-wrap">
+      <video id="lecture-video" data-media-key="lesson02" controls preload="metadata" playsinline>
+        <source data-file="../media/lesson02.mp4" type="video/mp4">
+        お使いのブラウザでは動画を再生できません。
+      </video>
+    </div>
+    <p class="video-status" id="video-status" aria-live="polite"></p>
+  </section>
+
+  <section id="chapters" aria-labelledby="chapters-title">
+    <h2 id="chapters-title">チャプター</h2>
+    <div class="panel">
+      <ol class="chapter-list">
+        <li><button type="button" data-time="0" data-chapter="1"><span class="ch-no">1</span><span class="ch-time">00:00:00</span><span>分かっているけれど、実践できない</span></button></li>
+        <li><button type="button" data-time="591.4" data-chapter="2"><span class="ch-no">2</span><span class="ch-time">00:09:51</span><span>頭ではわかっていても、心が納得しないと動けない</span></button></li>
+        <li><button type="button" data-time="671.3" data-chapter="3"><span class="ch-no">3</span><span class="ch-time">00:11:11</span><span>「自分をマネジメントする」とは</span></button></li>
+        <li><button type="button" data-time="905" data-chapter="4"><span class="ch-no">4</span><span class="ch-time">00:15:05</span><span>ネガティブな感情にも働きがある</span></button></li>
+        <li><button type="button" data-time="1673.95" data-chapter="5"><span class="ch-no">5</span><span class="ch-time">00:27:53</span><span>二次感情と一次感情</span></button></li>
+        <li><button type="button" data-time="2315.45" data-chapter="6"><span class="ch-no">6</span><span class="ch-time">00:38:35</span><span>二次感情を味わい尽くす</span></button></li>
+        <li><button type="button" data-time="2837.97" data-chapter="7"><span class="ch-no">7</span><span class="ch-time">00:47:17</span><span>まとめ</span></button></li>
+        <li><button type="button" data-time="2865.64" data-chapter="8"><span class="ch-no">8</span><span class="ch-time">00:47:45</span><span>二次感情・一次感情を言葉にしてみる</span></button></li>
+        <li><button type="button" data-time="3040.74" data-chapter="9"><span class="ch-no">9</span><span class="ch-time">00:50:40</span><span>ワークの進め方</span></button></li>
+        <li><button type="button" data-time="3380.94" data-chapter="10"><span class="ch-no">10</span><span class="ch-time">00:56:20</span><span>気持ちを書き出すときのコツ</span></button></li>
+        <li><button type="button" data-time="3630.406666" data-chapter="11"><span class="ch-no">11</span><span class="ch-time">01:00:30</span><span>一次感情を探すときのコツ</span></button></li>
+      </ol>
+      <p class="hint">チャプターを選ぶと、動画がそのチャプターの開始位置へ移動します。</p>
+    </div>
+  </section>
+
+  <section id="summaries" aria-labelledby="summaries-title">
+    <h2 id="summaries-title">チャプターごとの講義の要約</h2>
+    <p class="hint" style="margin:-4px 0 16px">講義の要約は、講師の発言をもとに編集したものです。</p>
+
+    <article class="chapter" id="chapter-1">
+      <div class="chapter-head">
+        <h3>チャプター1　分かっているけれど、実践できない</h3>
+        <button class="seek" type="button" data-time="0" data-chapter="1">▶ 00:00:00 から見る</button>
+      </div>
+      <div class="chapter-body has-slide">
+        <figure>
+            <button class="thumb" type="button" data-image="slides/ch01-lecture-slide-04.png" data-title="講義編・スライド4　分かっているけれど、実践できない" aria-label="講義編・スライド4を拡大">
+              <img src="slides/ch01-lecture-slide-04.png" alt="講義編・スライド4。上司や部下とのコミュニケーションのキャッチボールは分かっていても、上司に否定されると腹が立つ、悔しい、凹む。部下に伝わらないとイライラする、落ち込む、自分でやった方が早いと感じる。だから実践できない。" width="1600" height="900">
+              <span class="enlarge">＋ 拡大する</span>
+            </button>
+            <figcaption>講義編・スライド4</figcaption>
+          </figure>
+        <div class="summary">
+          <p><strong>第2回は、人が動ける言葉になるための「どう感じるか」を扱う回です。伝え方は分かっていても、上司に否定されると腹が立ち、部下に伝わらないとイライラして、コミュニケーションを続けられないことがあります。</strong></p>
+          <details class="read-more">
+            <summary><span class="expand-label">続きを読む</span><span class="collapse-label">閉じる</span><span class="sr-only">：チャプター1の詳しい説明</span></summary>
+            <div class="expanded-copy">
+              <p>第1回では「人が動ける言葉」とは何かを扱いました。第2回は「どう感じるか」の4回ある中の2回目です。どう伝えるかの前にどう考えるかがあり、その前にどう感じるかがあります。今回は、自分の感情とどう向き合うかを見ていきます。</p>
+              <p>やりたいと思っていることがそのままできなかったり、やらなければならないと分かっていてもできなかったりします。上司に伝えるときは、現場の状況を踏まえた自分なりの判断・提案を一歩踏み込んで説明します。上司から違うと言われたときは、アクションプラン、現場の捉え方、解釈のどこに見解の相違があるのかを確認すると、建設的にコミュニケーションできます。部下には、作業指示の前にある背景・目的・判断基準も合わせて伝えます。相手が違うやり方を言ってきたときも、どこが違うのかをキャッチボールで見ていくと、お互いのいいところを見つけ、最善策を見つけられます。</p>
+              <p>キャッチボールだということは分かっています。それでも、上司に否定されると腹が立ち、悔しく、凹みます。部下やチームメンバーに伝わらないと、イライラしたり落ち込んだりして、「自分でやった方が早い」となってしまいます。言っていることは分かるけれど、できないのです。</p>
+              <p>相手に主体的に動いてもらうことも同じです。人はそれぞれ個性というフィルターを持ち、同じ現実を違うように捉えます。その違いは良し悪しではなく、考え方の癖の違いです。ところが、自分の捉え方は当たり前すぎて、相手も同じように捉えているはずだと思い、相手がどう感じ、どう考えているかに興味を持ちにくくなります。ぶつかると、「なんでできないの」「なんであなたは」という言葉が浮かびやすくなります。「私は」と伝えるアイメッセージも、知っていても、腹が立つときは「あなた」が主語になってしまいます。</p>
+              <p>自分が感じたことを信じることも難しいものです。個性は目に見えず、誰かに教えてもらうこともできません。今の行動が自分の感じ方や考え方を生かしたものなのか、義務・役割・責任から「やらねばならない」「やった方が得」としてしているものなのか、区別するのは難しいことです。うまくいかなかったらどうしよう、嫌われたらどうしよう、変に思われたらどうしようと思ってしまい、自分を信じることも難しくなります。</p>
+              <button class="collapse-end" type="button">閉じる<span class="sr-only">：チャプター1の詳しい説明</span></button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </article>
+
+    <article class="chapter" id="chapter-2">
+      <div class="chapter-head">
+        <h3>チャプター2　頭ではわかっていても、心が納得しないと動けない</h3>
+        <button class="seek" type="button" data-time="591.4" data-chapter="2">▶ 00:09:51 から見る</button>
+      </div>
+      <div class="chapter-body has-slide">
+        <figure>
+          <button class="thumb" type="button" data-image="slides/ch02-lecture-slide-07.png" data-title="講義編・スライド7　頭ではわかっていても、心が納得しないと動けない" aria-label="講義編・スライド7を拡大">
+            <img src="slides/ch02-lecture-slide-07.png" alt="講義編・スライド7。フィルター自体が個性。インプットから、現実をどう捉えたかという感情・動機、何を伝えるかという思考、どういう行動で伝えるかという行動へ続き、現実世界に働きかける。頭での理解は思考、こころでの納得は感情・動機にある。思考だけで自分を動かそうとしても難しい。" width="1600" height="900">
+            <span class="enlarge">＋ 拡大する</span>
+          </button>
+          <figcaption>講義編・スライド7</figcaption>
+        </figure>
+        <div class="summary">
+          <p><strong>頭で分かっているのは、「何を考えるか」のところです。感じ、考え、行動することは一続きなので、心が納得していなければ、結局は行動が変わりません。</strong></p>
+          <details class="read-more">
+            <summary><span class="expand-label">続きを読む</span><span class="collapse-label">閉じる</span><span class="sr-only">：チャプター2の詳しい説明</span></summary>
+            <div class="expanded-copy">
+              <p>私たちは一人一人が異なるフィルター、個性を持っていて、違うように感じています。感じたことから現実をどう捉えたか、どう考えたか、どう行動するかが続き、その行動で現実の世界に働きかけます。</p>
+              <p>心が感じて、考えて、行動するからです。行動を変えたいと思っても、思考だけで自分を動かそうとするのは難しいことです。だからこそ、心で納得し、心が動くようにする必要があります。</p>
+              <button class="collapse-end" type="button">閉じる<span class="sr-only">：チャプター2の詳しい説明</span></button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </article>
+
+    <article class="chapter" id="chapter-3">
+      <div class="chapter-head">
+        <h3>チャプター3　「自分をマネジメントする」とは</h3>
+        <button class="seek" type="button" data-time="671.3" data-chapter="3">▶ 00:11:11 から見る</button>
+      </div>
+      <div class="chapter-body has-slide">
+        <figure>
+          <button class="thumb" type="button" data-image="slides/ch03-lecture-slide-08.png" data-title="講義編・スライド8　「自分をマネジメントする」とは？" aria-label="講義編・スライド8を拡大">
+            <img src="slides/ch03-lecture-slide-08.png" alt="講義編・スライド8。自分をマネジメントするとは、自分の感情を受け入れること。感情をなかったことにしない。感情をそのまま相手にぶつけることでもない。感情の奥にある素朴な期待・希望・願望を見る。そこに、自分が本当に伝えたいことの動機がある。" width="1600" height="900">
+            <span class="enlarge">＋ 拡大する</span>
+          </button>
+          <figcaption>講義編・スライド8</figcaption>
+        </figure>
+        <div class="summary">
+          <p><strong>自分をマネジメントするとは、感情をコントロールすることではなく、自分の感情を受け入れることです。感情の奥にある素朴な期待・希望・願望が見えると、自分が本当に伝えたいこと、やりたいことの動機が見えてきます。</strong></p>
+          <details class="read-more">
+            <summary><span class="expand-label">続きを読む</span><span class="collapse-label">閉じる</span><span class="sr-only">：チャプター3の詳しい説明</span></summary>
+            <div class="expanded-copy">
+              <p>自分をマネジメントするとは、頭で納得させることではなく、自分の心が心から「そうなんだな」と思えるようにすることです。自分の心のままに感じることを許すことでもあります。強く働きすぎてしまう理性や常識に、そこまで強く言わなくてもいい、とすることが、自分をマネジメントすることになります。</p>
+              <p>「自分は感情的にやっていない」と感じる人もいるかもしれません。それでも、私たちの言動は必ず感情を挟んでいます。記憶や印象に残るのは、感情が働くからです。パニックになっているときは、そのときのことを覚えていないことがあります。パニックという感情でいっぱいになり、物事をどう感じるかという方向に感情を振り向けられないからです。普段は、見たものや聞いたものに心が動くから、覚えられ、印象も残ります。感情は常に動いています。</p>
+              <p>感情的になるのは良くない、と封じてしまうのは、マネジメントではなく抑圧です。あるものをなかったことにはできません。あるものはある、と認めることが必要です。ただし、その感情を人にぶつけるものでもありません。感情的になるとトラブルになりやすいとしても、封じる必要はありません。自分の中にあるものはある、と受け入れ、それを人にぶつけるのは違う、ということです。</p>
+              <button class="collapse-end" type="button">閉じる<span class="sr-only">：チャプター3の詳しい説明</span></button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </article>
+
+    <article class="chapter" id="chapter-4">
+      <div class="chapter-head">
+        <h3>チャプター4　ネガティブな感情にも働きがある</h3>
+        <button class="seek" type="button" data-time="905" data-chapter="4">▶ 00:15:05 から見る</button>
+      </div>
+      <div class="chapter-body has-slide">
+        <figure>
+          <button class="thumb" type="button" data-image="slides/ch04-lecture-slide-12.png" data-title="講義編・スライド12　なぜネガティブな感情を避けてしまうのか" aria-label="講義編・スライド12を拡大">
+            <img src="slides/ch04-lecture-slide-12.png" alt="講義編・スライド12。ネガティブな感情を避ける理由として、対人関係を悪化させること、良くないという社会通念・価値観、不快であること。ネガティブな感情を相手にぶつけることは避け、相手にぶつける前に自分の中でしっかり向き合う。感情が強く動くとき、伝えたいという動機になり、自分の感情に向き合うことで発信したいことが見えてくる。" width="1600" height="900">
+            <span class="enlarge">＋ 拡大する</span>
+          </button>
+          <figcaption>講義編・スライド12</figcaption>
+        </figure>
+        <div class="summary">
+          <p><strong>ネガティブな感情も、生きるうえで有用で必要なものです。感情を抑えたり、なかったことにしたりせず、相手にぶつける前に、自分の中でしっかり向き合います。感情が強く動くときは、それがポジティブでもネガティブでも、伝えたいことや行動したいことの動機になります。</strong></p>
+          <details class="read-more">
+            <summary><span class="expand-label">続きを読む</span><span class="collapse-label">閉じる</span><span class="sr-only">：チャプター4の詳しい説明</span></summary>
+            <div class="expanded-copy">
+              <p>ポジティブな感情には、幸せ、誇り、安心、感謝、希望、驚きなどがあります。ネガティブな感情には、怒り、イライラ、悲しみ、恥、不安、恐怖などがあります。ポジティブな感情は感じたい、伝えたいと思う一方で、ネガティブな感情を持つと、「自分は短気だ」と自己嫌悪になったり、「こんなことを思うのは良くない」「不安なんか感じていないでやらなければ」と抑えようとしたりします。ポジティブシンキングがよいと言われることからも、ネガティブなものは嫌だと感じやすいことが分かります。</p>
+              <p>ネガティブな感情は、人間が進化してくる過程で必要だったから備わっています。怒りは、大切なものが脅かされることに注意が向く感情です。怒りを感じるとリスクを低く見積もるので、脅威に立ち向かう行動を起こしやすくなります。自分たちの国や家族、財産が侵されることに怒りが湧くから、危険があっても立ち向かう行動が取れる、という例があります。怒りは創造性を高めることもあります。対人関係の信頼度や協力度が下がり、「嫌われてもいいからやる」という発想が湧きやすくなり、ルールやしがらみから解放されて自由な発想をしやすくなることがあります。怒られた相手が従いやすく、仕事の効率や交渉に働くこともあります。</p>
+              <p>罪悪感は、過ちに対する自責の念です。罪悪感があるから、過去の過ちから学んで自分を向上させ、相手との信頼関係を強くできます。不安は、分からないことや未知のものに注意が向く感情です。わずかな変化や危険の兆しに反応し、危険を周囲に知らせたり、仲間をケアしたり、情報を集めて問題の解決に向けて集中したりする行動につながります。</p>
+              <p>それでも、イライラするのも、不安に駆られるのも嫌です。ネガティブな感情を避けたり抑えたりする理由は3つあります。1つ目は、相手にぶつけると対人関係を悪化させることです。2つ目は、ネガティブな感情を持つことは良くないという社会通念・価値観です。3つ目は、ネガティブな感情そのものが不快で、人間が本能的に回避したいものだからです。危険を感じる状況には陥りたくないと思うのは自然なことです。</p>
+              <p>生きていれば、ネガティブな感情は必ず起こります。「自分は今こう怒っている」と受け取り、怒っている自分もそれでよいと受け取ってください。行動の動機として、ポジティブな感情にもネガティブな感情にも善悪はなく、どちらも活用できます。「やりたくない」「嫌だ」「興味がない」と感じることも、自分の行動に生かせます。嫌だと感じたら、そう感じてよいのです。</p>
+              <button class="collapse-end" type="button">閉じる<span class="sr-only">：チャプター4の詳しい説明</span></button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </article>
+
+
+<article class="chapter" id="chapter-5">
+      <div class="chapter-head">
+        <h3>チャプター5　二次感情と一次感情</h3>
+        <button class="seek" type="button" data-time="1673.95" data-chapter="5">▶ 00:27:53 から見る</button>
+      </div>
+      <div class="chapter-body has-slide">
+        <div class="slide-stack">
+          <figure>
+            <button class="thumb" type="button" data-image="slides/ch05-lecture-slide-15.png" data-title="講義編・スライド15　その感情の陰に隠れているのは？" aria-label="講義編・スライド15を拡大">
+              <img src="slides/ch05-lecture-slide-15.png" alt="講義編・スライド15。刺激、ネガティブ反応、感情、思考、行動の流れ。二次感情は「女性でも、年齢が若くても、納得してもらえるようなデータや論理的な資料構成をしたのに！」。一次感情は、素朴な期待・希望・願望で、「私という存在を受け入れてほしいという願望」「お客様の課題解決のお役に立ちたいという希望」。" width="1600" height="900">
+              <span class="enlarge">＋ 拡大する</span>
+            </button>
+            <figcaption>講義編・スライド15</figcaption>
+          </figure>
+          <figure>
+            <button class="thumb" type="button" data-image="slides/ch05-lecture-slide-16.png" data-title="講義編・スライド16　一次感情に気づくと、行動の質が変わる" aria-label="講義編・スライド16を拡大">
+              <img src="slides/ch05-lecture-slide-16.png" alt="講義編・スライド16。二次感情からは「もっとロジカルな説明を！！」へ進む。一次感情に気づくと、「お客様が気にされているのはどこですか？」と相手に寄り添い、関わろうとする質問へ進む。" width="1600" height="900">
+              <span class="enlarge">＋ 拡大する</span>
+            </button>
+            <figcaption>講義編・スライド16</figcaption>
+          </figure>
+          <figure>
+            <button class="thumb" type="button" data-image="slides/ch05-lecture-slide-17.png" data-title="講義編・スライド17　私の失敗談2" aria-label="講義編・スライド17を拡大">
+              <img src="slides/ch05-lecture-slide-17.png" alt="講義編・スライド17。刺激は「受講者が腹落ちしなくてもいいから、本来2日の研修を1日にしてほしい。プロならできるでしょ」。二次感情は恥ずかしい、怒り。思考は無理だがやるべき、行動はやります、結果は「できません」「こういう研修ならどうでしょう？」。一次感情は「この人に認められたい」「よい研修を受講者に届けたい」。" width="1600" height="900">
+              <span class="enlarge">＋ 拡大する</span>
+            </button>
+            <figcaption>講義編・スライド17</figcaption>
+          </figure>
+        </div>
+        <div class="summary">
+          <p><strong>悔しさや屈辱、怒り、恥ずかしさのように、比較的すぐに気づく感情が二次感情です。その奥にある素朴な期待・希望・願望が一次感情です。一次感情に気づくと、自分が本当に求めていた結果に向けた行動が取れるようになり、行動の質が変わります。</strong></p>
+          <details class="read-more">
+            <summary><span class="expand-label">続きを読む</span><span class="collapse-label">閉じる</span><span class="sr-only">：チャプター5の詳しい説明</span></summary>
+            <div class="expanded-copy">
+              <p>行動の前には思考があり、思考の前には感情があります。頭で納得していても心が納得していなければ行動できないので、行動を変えるには、行動の動機となっている感情を意識します。そのときは、二次感情だけでなく一次感情まで意識すると、行動が変わってきます。一次感情を取っ掛かりに行動すると、満足できる結果が得られます。</p>
+              <h4>失敗談1　提案のプレゼン</h4>
+              <p>コンサルタントになって2年ほどしたとき、上司に自分で提案してみようと言われ、提案書をまとめてお客様にプレゼンしました。お客様は納得しないような渋い顔をしていました。私はそれをネガティブな反応だと感じ、説明が足りなかったのかと思い、さらに細かく補足しました。お客様から質問されると、「賛同してもらえるはずなのに、賛同してもらえなかった」と感じました。その気持ちは、悔しさや屈辱でした。</p>
+              <p>後で上司がお客様と話して分かったのは、お客様は大枠では賛同していて、細かいところを確認するために質問しただけでした。それでも私は説明を重ねました。お客様には、聞きたいことを聞いてくれない人、この人と一緒に仕事して大丈夫か、と思われ、失注しました。</p>
+              <p>当時は20代で、経験も自信も十分ではありませんでしたが、任された期待に応えたいと思っていました。女性でも年齢が若くても納得してもらえるように、データや論理的な資料構成をしたのに、という気持ちが、悔しさや屈辱の中身でした。そのさらに奥には、経験が十分でなくても、お客様の課題解決の役に立ちたいという希望や、一生懸命プレゼンした私を拒否しないで、受け入れてほしいという願望がありました。</p>
+              <p>二次感情は、今怒っている、不安になっている、嫉妬している、と比較的すぐに見つかります。その背後にある素朴な期待・希望・願望は、なかなか見つからないことがあります。しかし、私という存在を受け入れてほしい、お客様の課題解決に役に立ちたい、という気持ちに気づけると、「お客様が気にされたのはどこですか」と相手に寄り添い、一方的に話すのではなく、相手とキャッチボールしようとする余裕が生まれます。やりたいのは、素晴らしいプレゼンを見せつけることではなく、お客様と一緒に仕事をすることです。</p>
+              <h4>失敗談2　研修の日数</h4>
+              <p>研修講師になってから、ある企業でロジカルシンキングの研修を頼まれ、2日間の研修を提案しました。先方の社長から、「受講者が腹落ちしなくてもいいから、2日の研修を1日でやってほしい。プロだからできるでしょ」と言われました。「プロだから」と言われると、できなかったら恥ずかしいという気持ちと、腹落ちしなくていいとはどういうことか、という怒りが湧きました。腹は立つけれど、やらないと恥ずかしい、無理だがやるべきだと思い、「やります」と引き受けました。</p>
+              <p>2日の内容を無理やり1日にしたため、内容が飛び飛びになり、受講者を置いていくスピードになりました。アンケートの結果を見て、とても落ち込みました。</p>
+              <p>怒りや恥ずかしさの背後には、社長に認められたいという気持ちと、研修講師としてよい研修を受講者に届けたいという気持ちがありました。その場で一次感情を自覚できていたら、「2日のものを1日にすることはできませんが、こういう研修ならどうでしょう」と、別の研修を提案できたかもしれません。二次感情のまま行動すると、短絡的な行動になり、本当に期待し、求めている結果とは違う結果になることがあります。</p>
+              <button class="collapse-end" type="button">閉じる<span class="sr-only">：チャプター5の詳しい説明</span></button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </article>
+
+    <article class="chapter" id="chapter-6">
+      <div class="chapter-head">
+        <h3>チャプター6　二次感情を味わい尽くす</h3>
+        <button class="seek" type="button" data-time="2315.45" data-chapter="6">▶ 00:38:35 から見る</button>
+      </div>
+      <div class="chapter-body has-slide">
+        <figure>
+          <button class="thumb" type="button" data-image="slides/ch06-lecture-slide-18.png" data-title="講義編・スライド18　一次感情と二次感情" aria-label="講義編・スライド18を拡大">
+            <img src="slides/ch06-lecture-slide-18.png" alt="講義編・スライド18。二次感情について、こころゆくまでなめつくしたうえで、自分に問いかける。それは本当か。いつもそうなのか。同じ状況でそういう気持ちにならないときはないか。ほかの状況でもそんな風に感じるのだろうか。客観的に観て、みんながそんな風に感じるのだろうか。自分が守ろうとしている、見ないようにしている弱い自分、都合の悪い自分とはどんな自分か。その先に、素朴に持っている希望・期待・願望である一次感情が見えてくる。" width="1600" height="900">
+            <span class="enlarge">＋ 拡大する</span>
+          </button>
+          <figcaption>講義編・スライド18</figcaption>
+        </figure>
+        <div class="summary">
+          <p><strong>まず、二次感情を心ゆくまで味わい尽くします。味わい尽くした先に、ポロッと漏れてくるのが一次感情です。その感情を押し込めないまま書き出し、自分がその物事や人に対して素朴に持っている希望・期待・願望を見つけます。</strong></p>
+          <details class="read-more">
+            <summary><span class="expand-label">続きを読む</span><span class="collapse-label">閉じる</span><span class="sr-only">：チャプター6の詳しい説明</span></summary>
+            <div class="expanded-copy">
+              <p>私は、怒りなどの二次感情を日記に書きます。A4で1枚くらい、収まらなければ2枚半くらいになることもあります。そのとき感じていることを、包み隠さずに書きます。相手が家族でもクライアントでも、腹が立ったことはそのまま書きます。「死ね」「マジ許せない」「人としておかしい」のような強い言葉が入ることもあります。本当にそう実現したいわけではなく、そのくらい強い怒りを表す方法を、その言葉以外に知らなかっただけです。</p>
+              <p>こうした言葉を口にすると、自分の汚さや醜さが残るようで嫌だ、という方もいます。しかし、日記は人に見せるものではなく、そこに書くことは人にぶつけているわけではありません。「こんなふうに怒る自分は良くない」「こんな言葉を使う自分は良くない」と押し込めてしまうと、感情を受け取りきれず、くすぶったままになります。結局、一次感情に行き着けません。</p>
+              <p>二次感情については、次のように自分に問いかけます。</p>
+              <ul>
+                <li>それは本当か？</li>
+                <li>いつもそうなのか？</li>
+                <li>同じ状況でそういう気持ちにならないときはないか？</li>
+                <li>ほかの状況でもそんな風に感じるのだろうか？</li>
+                <li>客観的に観て、みんながそんな風に感じるのだろうか？</li>
+                <li>自分が守ろうとしている・見ないようにしている、「弱い自分」「都合の悪い自分」とはどんな自分か？</li>
+              </ul>
+              <h4>時間差で現れた感情</h4>
+              <p>息子は小学校3年生から不登校でした。そのとき、「なんでうちの子が」という怒りが強く湧き、学校に詳しい報告書を出しました。校長先生が対応して面談を続けるうちに、怒りは収まってきました。それでも、ちゃんと学校に行けるはずだった、ほかの子と同じように、あるいはそれ以上にいい学校生活を送れるはずだったのに、という悔しさがありました。</p>
+              <p>仲のよかったママ友からは、「不登校になっても、学校以外にも学びの場はたくさんある」と、元気づける言葉をもらいました。そのときは分からなかったのですが、私は惨めだと感じていました。相手の子は学校のさまざまな経験をしているのに、うちの子はずっと家にいる、と感じていたからです。優しい言葉だったので、惨めに感じているとは分かりませんでした。</p>
+              <p>息子が小学校5年生の冬に、中学受験をして私立の中学校に行きたいと言い始めました。私は「よし来た」と思い、ママ友や学校を見返せると思いました。怒りや惨めさは、3年前に感じていたものです。本当は、息子に楽しい学校生活を送ってほしかった、だめな母親だと思われたくなかった、という一次感情があったのだと思います。それが分からず、押し殺したままだったので、見返せると思って中学受験に向かいました。息子は受験の勉強を通じて公立でもよいと思うようになり、今は公立の中学校に楽しく通っています。私立に行かせなければならないと思っていたのは私だけでした。このように、感情は時間差で来ることがあります。</p>
+              <button class="collapse-end" type="button">閉じる<span class="sr-only">：チャプター6の詳しい説明</span></button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </article>
+
+
+<article class="chapter" id="chapter-7">
+      <div class="chapter-head">
+        <h3>チャプター7　まとめ</h3>
+        <button class="seek" type="button" data-time="2837.97" data-chapter="7">▶ 00:47:17 から見る</button>
+      </div>
+      <div class="chapter-body">
+        <div class="summary">
+          <p><strong>生きている限り、さまざまなことにポジティブ・ネガティブ両方の感情が動きます。感情が動くことは、行動の動機が発生しているということです。自分をマネジメントするとは、感情を抑えることではなく受け入れることです。二次感情の奥にある素朴な期待・希望・願望、つまり一次感情に気づくと、行動の質が変わります。</strong></p>
+        </div>
+      </div>
+    </article>
+
+
+
+<article class="chapter" id="chapter-8">
+      <div class="chapter-head">
+        <h3>チャプター8　二次感情・一次感情を言葉にしてみる</h3>
+        <button class="seek" type="button" data-time="2865.64" data-chapter="8">▶ 00:47:45 から見る</button>
+      </div>
+      <div class="chapter-body">
+        <div class="summary">
+          <p><strong>ワーク「二次感情・一次感情を言葉にしてみる」では、「最近仕事で腹が立ったとき」をテーマにします。</strong></p>
+          <p>第1回のワークでは、3つの体験から「自分が大事にしているもの」の手がかりを探しました。第2回では、感情が動いた場面を取り上げ、そのときの二次感情と、その奥にある一次感情を言葉にします。</p>
+          <div class="work-procedure">
+            <h4>テーマ</h4>
+            <p>最近仕事で腹が立ったときを、1つ思い浮かべます。</p>
+            <ul>
+              <li>最近は怒ることもないという場合は、だいぶさかのぼって、とても腹が立った出来事でも構いません。</li>
+              <li>腹が立った出来事ではなく、動揺した、とても絶望したなど、感情が強く動いた出来事でも構いません。</li>
+            </ul>
+            <h4>書くときの視点</h4>
+            <p>いつ、どこで、どんなシチュエーションで、何に、あるいは誰に対して、どのような気持ちになったのか。自分の気持ちを中心に、文章を書いてみてください。</p>
+            <p>腹が立ったという感情にも、強弱やいろいろな表現があります。激怒のように強い怒りもあれば、怒りとしてはそこまで強くなくても、自分にこびりつくようなイライラもあります。最初は怒りだと思っていなかったのに、だんだん怒りが出てくることもあります。自分では怒っていると思っていなかったのに、周りの人に「怒ってない？」と言われて、怒っているかもしれないと気づくこともあります。こうした感情のバリエーションやニュアンスを、自分なりに書いてください。</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="chapter" id="chapter-9">
+      <div class="chapter-head">
+        <h3>チャプター9　ワークの進め方</h3>
+        <button class="seek" type="button" data-time="3040.74" data-chapter="9">▶ 00:50:40 から見る</button>
+      </div>
+      <div class="chapter-body has-slide">
+        <div class="slide-stack">
+          <figure>
+            <button class="thumb" type="button" data-image="slides/work-feedback-slide-03.png" data-title="フィードバック編・スライド3　ワークの進め方" aria-label="フィードバック編・スライド3を拡大">
+              <img src="slides/work-feedback-slide-03.png" alt="フィードバック編・スライド3。ワークの進め方の6つのステップ。シチュエーションを書き出す。感情に名前を付ける。その感情を詳しく文章にする。自分の心に問いかける。一次感情を詳しく説明する。どんな行動をとりたかったかを書く。" width="1600" height="900">
+              <span class="enlarge">＋ 拡大する</span>
+            </button>
+            <figcaption>フィードバック編・スライド3</figcaption>
+          </figure>
+          <figure>
+            <button class="thumb" type="button" data-image="slides/work-feedback-slide-06.png" data-title="フィードバック編・スライド6　感情や気持ちを表す表現" aria-label="フィードバック編・スライド6を拡大">
+              <img src="slides/work-feedback-slide-06.png" alt="フィードバック編・スライド6。感情や気持ちを表す表現。安心、興奮、好奇心、驚き、幸福、誇り、リラックス、名誉、尊敬、親近感、親しみ、憧れ、期待、願望、意欲、欲望、希望、恐怖、勇気、優越感、快感、満足、感動、愛しさ、不安、無念、焦り、困惑、嫌悪、恥、緊張、軽蔑、イライラ、責任感、嫉妬、罪悪感、不満足、劣等感、虚しさ、恨み、怨み、諦め、苦しみ、悲しみ、絶望、切なさ、怒り。" width="1600" height="900">
+              <span class="enlarge">＋ 拡大する</span>
+            </button>
+            <figcaption>フィードバック編・スライド6　感情や気持ちを表す表現</figcaption>
+          </figure>
+        </div>
+        <div class="summary work-procedure">
+          <h4>ワークの進め方</h4>
+          <p><strong>① 「最近仕事で腹が立ったこと」を1つ思い浮かべ、そのシチュエーションについて詳しく書き出してください。</strong></p>
+          <p>いきなり気持ちを書かなくても構いません。まず、どんな状況だったのかを思い浮かべます。自分がその出来事を、臨場感を持って再体験できるように書くことが大切です。書くと体が動き、書いたものを目で確認できます。それも自分にとっての刺激になり、そのときの気持ちが湧き起こってきます。話すことも同じで、話しているうちにまた泣けてくることがあります。自分に起きた出来事をアウトプットすることは、再体験に近いものです。自分しか見ないからと簡単に済ませず、そのときの気持ちを臨場感を持って味わうために、シチュエーションを詳しく書き出してください。</p>
+
+          <p><strong>② 「感情や気持ちを表す表現」も参考にしながら、その感情に名前を付けてください。</strong></p>
+          <p class="sentence">私がそのとき感じていたのは、「　　　　　　」という感情だ</p>
+          <p>そのまま気持ちを書ける場合は、それで構いません。腹が立ったところから深掘りできない場合は、感情や気持ちを表す表現を参考に、激怒ではなく怒りだ、など、その感情に一番ふさわしい言葉を探してください。どの言葉が気持ちに合うかは、自分にしか分かりません。4、5歳の子どもでも、「怒ってない、悲しんでる」「悲しいんじゃなくて悔しいんだ」と、自分の気持ちを答えられます。大人になると気持ちを抑えることが増え、分からなくなることもあります。まず、自分がどういう気持ちなのかを自分で探ります。</p>
+
+          <p><strong>③ ②で名付けた感情について、詳しく文章として書き出してください。</strong></p>
+          <ul>
+            <li>どんなに辛辣でも、言葉が悪くても、とても人には見せられないものでも構いません。率直に、勇気をもって“ぶちまけて”ください。</li>
+          </ul>
+          <p>強い言葉は、本当にそうしたいという意味ではなく、そのくらい強い怒りであるという程度の表現です。こういう書き方は良くない、と思わなくて構いません。誰に見せるものでもないので、ぶちまけてください。③には時間をかけ、もう書くことがない、すっきりした、収束したと思うところまで書いてください。</p>
+
+          <p><strong>④ 自分の心に問いかけてください。</strong></p>
+          <p class="sentence">私が心の奥で感じていた、素朴な期待・希望・願望（一次感情）は「　　　　　　」ということだ</p>
+
+          <p><strong>⑤ ④で明らかになった、素朴な期待・希望・願望（一次感情）について、詳しく説明してください。</strong></p>
+          <p>その表現がどういうことなのか、自分に問いかけながら書いていきます。</p>
+
+          <p><strong>⑥ ⑤を踏まえて、あなたはどんな行動をとりたかったと思いますか？</strong></p>
+          <p>⑥はオプションです。必ずしも書かなければならないわけではありません。時間は、③と⑤に使ってください。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="chapter" id="chapter-10">
+      <div class="chapter-head">
+        <h3>チャプター10　気持ちを書き出すときのコツ</h3>
+        <button class="seek" type="button" data-time="3380.94" data-chapter="10">▶ 00:56:20 から見る</button>
+      </div>
+      <div class="chapter-body has-slide">
+        <figure>
+          <button class="thumb" type="button" data-image="slides/work-feedback-slide-04.png" data-title="フィードバック編・スライド4　気持ちについて書き出すときのコツ" aria-label="フィードバック編・スライド4を拡大">
+            <img src="slides/work-feedback-slide-04.png" alt="フィードバック編・スライド4。気持ちについて書き出すときのコツ。気持ちを中心に振り返る。人には話せないような強い表現でも書き出す。擬音語、擬態語もウェルカム。身体感覚の表現もウェルカム。心象風景を何かに例えるのもウェルカム。" width="1600" height="900">
+            <span class="enlarge">＋ 拡大する</span>
+          </button>
+          <figcaption>フィードバック編・スライド4</figcaption>
+        </figure>
+        <div class="summary work-procedure">
+          <h4>気持ちについて書き出すときのコツ</h4>
+          <ul>
+            <li><strong>いつ、どこで、何に対して、どのように、どれくらい、その気持ちになったのか、気持ちを中心に振り返る。</strong> 出来事は書きやすい一方で、気持ちは書きにくく、それ以上書けないことがあります。あの人が言ったあの一言、あの振る舞いなど、腹が立ったところを狭めて見ると、もっと腹が立ったり、涙が出てきたりすることがあります。書きながら確認してください。</li>
+            <li><strong>良い／悪いは置いておいて、人には話せないような強い表現でも、振り返るときには勇気をもって赤裸々に見つめ、書き出す。</strong> 自分が見たくない自分が現れるかもしれません。それも誰に見せるものでもなく、見たくない自分も、自分にとって必要な自分であることがあります。こういう自分もいる、と思って書いてください。</li>
+            <li><strong>擬音語、擬態語もウェルカム。</strong> きれいな日本語で書こうとすると書きにくいことがあります。口語で構いません。「背中がゾワゾワする」のような表現も使えます。</li>
+            <li><strong>自分の身体感覚（頬がカッと火照る、胃がキリキリ、手足がしびれる…etc）の表現もウェルカム。</strong> 頭の中で意識する感情よりも、体の方が知っていることはたくさんあります。集中して仕事をしていると、空腹や疲れに気づかないことがあります。体が先に知っていることを、身体感覚から確認してください。</li>
+            <li><strong>心象風景を何かに例える（まるで試験の結果を待つときのような、たき火に油が落ちたときのように燃え上がる…etc）のもウェルカム。</strong> 今の心がどうなっているかを、イメージにしてみてください。</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="chapter" id="chapter-11">
+      <div class="chapter-head">
+        <h3>チャプター11　一次感情を探すときのコツ</h3>
+        <button class="seek" type="button" data-time="3630.406666" data-chapter="11">▶ 01:00:30 から見る</button>
+      </div>
+      <div class="chapter-body has-slide">
+        <figure>
+          <button class="thumb" type="button" data-image="slides/work-feedback-slide-05.png" data-title="フィードバック編・スライド5　一次感情を探すときのコツ" aria-label="フィードバック編・スライド5を拡大">
+            <img src="slides/work-feedback-slide-05.png" alt="フィードバック編・スライド5。一次感情を探すときのコツ。素直な、子どものような、弱くて情けない自分から、ポロッと漏れる本音。「〇〇したかっただけなのに」「〇〇しないでほしかっただけなのに」「〇〇してあげたかったのに」「〇〇してほしかっただけなのに」。その前のステップで、どれだけ自分に正直に、善悪の判断なしに、気持ちを再体験し、吐き出せているかが大事。③では名付けた感情について詳しく文章として書き出す。" width="1600" height="900">
+            <span class="enlarge">＋ 拡大する</span>
+          </button>
+          <figcaption>フィードバック編・スライド5</figcaption>
+        </figure>
+        <div class="summary work-procedure">
+          <h4>一次感情を探すときのコツ</h4>
+          <p><strong>素直な、子どものような、弱くて情けない自分から、ポロッと漏れる本音が一次感情だと思ってください。</strong> たとえば、次のような言葉です。</p>
+          <ul>
+            <li>～に対して、〇〇したかっただけなのに</li>
+            <li>～には、〇〇しないでほしかっただけなのに</li>
+            <li>～に対して、〇〇してあげたかったのに</li>
+            <li>～から、〇〇してほしかっただけなのに</li>
+          </ul>
+          <p>自分の中に6歳くらいの子どもがいるとして、その子どもが何と言うかを考えてみてください。</p>
+          <p><strong>一次感情に行き着く前に、その前のステップで、どれだけ自分に正直に、善悪の判断なしに、気持ちを再体験し、吐き出せているかが大事です。</strong> 気持ちを書くところに時間をかけると、一次感情にたどり着きやすくなります。</p>
+        </div>
+      </div>
+    </article>
+
+
+  </section>
+
+  <section id="work" aria-labelledby="work-title">
+    <h2 id="work-title">ワークと今後の学習の進め方</h2>
+    <div class="panel">
+      <ol class="flow">
+        <li>第1回のワークで、3つの体験から「自分が大事にしているもの」の手がかりを探しました。</li>
+        <li>チャプター1〜7で、第2回の講義を視聴し、自分の感情を受け入れることと、二次感情の奥にある一次感情について理解します。</li>
+        <li>チャプター8〜11で、ワークのテーマ、進め方、書き出すときのコツを確認します。</li>
+        <li><strong>「最近仕事で腹が立ったとき」をテーマに、ワーク「二次感情・一次感情を言葉にしてみる」に取り組みます。</strong> 腹が立ったことがない場合は、感情が強く動いた出来事でも構いません。手順は<a href="#chapter-9">チャプター9　ワークの進め方</a>にあります。</li>
+        <li>③の気持ちを書き出すところと、⑤の一次感情を説明するところに時間をかけます。⑥の「どんな行動をとりたかったか」はオプションです。</li>
+        <li><strong>個人セッション①で、第1回と第2回のワークをもとに理解を深めます。</strong> 第1回・第2回で出てきた経験や感情を振り返り、「自分が大事にしているもの」「本当はどうしたかったのか」を、自分の言葉として整理します。</li>
+      </ol>
+      <ul class="work-links">
+        <li><a href="#chapter-8">チャプター8　ワークのテーマ</a></li>
+        <li><a href="#chapter-9">チャプター9　ワークの進め方</a></li>
+        <li><a href="#chapter-10">チャプター10　気持ちを書き出すときのコツ</a></li>
+        <li><a href="#chapter-11">チャプター11　一次感情を探すときのコツ</a></li>
+      </ul>
+      <p class="log-note">ワークで書いた内容は、人に見せるものではありません。どんなに辛辣でも、言葉が悪くても、とても人には見せられないものでも構いません。率直に、勇気をもって書いてください。</p>
+    </div>
+  </section>
+
+  <section class="lesson-nav" aria-label="次の学習と個人セッション" data-current-lesson="2">
+    <div class="panel">
+      <h2>個人セッションの予約</h2>
+      <p>初回個人セッションの日程を先に予約し、その日を目標に学習とワークを進めてください。初回個人セッションはキックオフも兼ね、第1回・第2回のワークをもとに理解を深めます。</p>
+      <a class="booking-link" href="https://www.reservestock.jp/inquiry/164264" target="_blank" rel="noopener">個人セッションを予約する</a>
+      <p class="note">予約ページを開き、ページに表示される入力項目に必要事項を記入して送信してください。全5回の個人セッションで同じ予約ページを使います。</p>
+    </div>
+    <div class="panel" id="next-lesson"></div>
+  </section>
 </main>
+
+<footer>
+  <p class="back-to-list"><a href="../learn/index.html">← 学習ページの一覧へ戻る</a></p>
+  <p>第2回オンデマンド学習ページ</p>
+</footer>
+
+<dialog id="slide-dialog" aria-labelledby="image-title">
+  <div class="dialog-bar">
+    <p id="image-title"></p>
+    <div class="dialog-actions">
+      <a id="large-slide-link" href="#" target="_blank" rel="noopener">別のタブで開く</a>
+      <button class="close" type="button">閉じる</button>
+    </div>
+  </div>
+  <div class="image-scroll"><img id="large-slide" alt=""></div>
+</dialog>
+
+<script src="../js/media-player.js"></script>
+<script>
+(() => {
+  const video = document.getElementById('lecture-video');
+  const status = document.getElementById('video-status');
+  const listButtons = [...document.querySelectorAll('.chapter-list button')];
+  const fmt = s => {
+    s = Math.max(0, Math.floor(s));
+    const h = String(Math.floor(s / 3600)).padStart(2, '0');
+    const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+    const sec = String(s % 60).padStart(2, '0');
+    return `${h}:${m}:${sec}`;
+  };
+  function mark(chapter) {
+    listButtons.forEach(b => {
+      if (chapter && b.dataset.chapter === String(chapter)) b.setAttribute('aria-current', 'true');
+      else b.removeAttribute('aria-current');
+    });
+  }
+  function seekTo(time, chapter, play) {
+    const apply = () => {
+      video.currentTime = time;
+      status.textContent = `動画を ${fmt(time)} に移動しました。`;
+      if (play) {
+        const p = video.play();
+        if (p && p.catch) p.catch(() => {});
+      }
+    };
+    if (video.readyState >= 1) apply();
+    else video.addEventListener('loadedmetadata', apply, { once: true });
+    if (chapter) mark(chapter);
+    document.getElementById('video-section').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+  document.addEventListener('click', e => {
+    const seeker = e.target.closest('[data-time]');
+    if (seeker) {
+      e.preventDefault();
+      seekTo(Number(seeker.dataset.time), seeker.dataset.chapter || null, true);
+      return;
+    }
+    const thumb = e.target.closest('[data-image]');
+    if (thumb) {
+      document.getElementById('large-slide').src = thumb.dataset.image;
+      document.getElementById('large-slide-link').href = thumb.dataset.image;
+      document.getElementById('large-slide').alt = thumb.querySelector('img').alt;
+      document.getElementById('image-title').textContent = thumb.dataset.title;
+      document.getElementById('slide-dialog').showModal();
+    }
+  });
+  video.addEventListener('timeupdate', () => {
+    let current = null;
+    listButtons.forEach(b => { if (video.currentTime + 0.05 >= Number(b.dataset.time)) current = b.dataset.chapter; });
+    mark(current);
+  });
+  video.addEventListener('error', () => {
+    status.textContent = '動画を読み込めませんでした。動画ファイルの場所を確認してください。';
+  });
+  document.querySelectorAll('.collapse-end').forEach(button => {
+    button.addEventListener('click', () => {
+      const details = button.closest('details');
+      details.open = false;
+      details.querySelector('summary').focus();
+    });
+  });
+  const dialog = document.getElementById('slide-dialog');
+  dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', e => {
+    if (e.target === dialog) {
+      const r = dialog.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+    }
+  });
+})();
+</script>
+
+<script src="../learn/lessons.js"></script>
+<script>
+(() => {
+  const nav = document.querySelector('[data-current-lesson]');
+  const target = document.getElementById('next-lesson');
+  if (!nav || !target) return;
+  const current = Number(nav.dataset.currentLesson);
+  const next = (window.COHORT2_LESSONS || []).find(l => l.number === current + 1);
+  if (!next) return;
+  const h = document.createElement('h2');
+  h.textContent = '次の講義';
+  target.appendChild(h);
+  if (next.status === 'available' && next.href) {
+    const a = document.createElement('a');
+    a.className = 'next-link';
+    a.href = next.href;
+    a.textContent = '第' + next.number + '回へ進む';
+    target.appendChild(a);
+    const p = document.createElement('p');
+    p.textContent = '第' + next.number + '回「' + next.title + '」';
+    target.appendChild(p);
+  } else {
+    const s = document.createElement('span');
+    s.className = 'next-preparing';
+    s.textContent = '第' + next.number + '回へ進む（準備中）';
+    target.appendChild(s);
+    const p = document.createElement('p');
+    p.textContent = '第' + next.number + '回「' + next.title + '」は準備中です。公開したら、学習ページの一覧に追加します。';
+    target.appendChild(p);
+  }
+})();
+</script>
 </body>
 </html>

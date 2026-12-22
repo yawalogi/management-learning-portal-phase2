@@ -16,8 +16,8 @@ window.COHORT2_LESSONS = [
     step: "ステップ1　「人が動ける言葉」の土台をつくる",
     title: "自分マネジメント",
     summary: "感情を手がかりに、本当はどうしたいのかを言葉にします。",
-    status: "preparing",
-    href: ""
+    status: "available",
+    href: "../lesson02/index.html"
   },
   {
     number: 3,
