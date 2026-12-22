@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>第1回 「人が動ける言葉」とは何か｜オンデマンド学習ページ</title>
+<link rel="stylesheet" href="../js/gate.css">
+<script src="../js/gate.js"></script>
+<script src="../js/media-config.js"></script>
+<style>
+:root{font-family:'Yu Gothic','Hiragino Kaku Gothic ProN',Meiryo,sans-serif;color:#3d3128;background:#f6efe7;--ink:#3d3128;--accent:#9b5433;--soft:#fcf5ec;--line:#dfcdbd;--muted:#786a5d;--paper:#fffdf9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;line-height:1.85}
+a{color:#864e31}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid #557a85;outline-offset:3px}
+.skip{position:fixed;top:-80px;left:8px;background:#fff;padding:10px 14px;z-index:20}
+.skip:focus{top:8px}
+header.top{background:#fcf5ed;border-top:7px solid #cc8c65;border-bottom:1px solid var(--line)}
+.top-inner,main{width:min(100% - 32px,1040px);margin:auto}
+.top-inner{padding:22px 0 20px}
+.eyebrow{margin:0 0 4px;color:var(--accent);font-weight:700;font-size:14px}
+.nowrap{white-space:nowrap}
+h1{font-family:'Yu Mincho','Hiragino Mincho ProN',serif;font-size:clamp(26px,4.4vw,40px);line-height:1.35;margin:0;letter-spacing:.03em}
+.course{margin:6px 0 0;color:var(--muted);font-size:14px}
+main{padding-bottom:56px}
+.review-note{margin:16px 0 0;font-size:13px;color:var(--muted)}
+.player-wrap{margin-top:18px;background:#1d1713;border-radius:8px;overflow:hidden;box-shadow:0 10px 28px #4d2e1426}
+video[hidden]{display:none}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.video-status{margin:8px 2px 0;min-height:1.5em;font-size:14px;color:var(--muted)}
+section{margin-top:36px}
+h2{font-size:clamp(21px,3vw,26px);line-height:1.45;margin:0 0 14px;padding-bottom:8px;border-bottom:3px solid #cc8c65}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:20px 22px}
+.chapter-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chapter-list button{width:100%;display:grid;grid-template-columns:2.2em 5.4em minmax(0,1fr);align-items:center;gap:8px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;line-height:1.5}
+.chapter-list button:hover{background:#f5e6d7;border-color:#c9a98f}
+.chapter-list button[aria-current="true"]{background:#f4e1d0;border-color:#a65f3b}
+.ch-no{font-weight:700;color:var(--accent)}
+.ch-time{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+.hint{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.chapter{background:var(--paper);border:1px solid var(--line);border-top:8px solid #9d5b3b;border-radius:6px;padding:22px 26px 24px;margin:0 0 22px;scroll-margin-top:16px}
+.chapter-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 18px;margin-bottom:12px}
+.chapter h3{font-size:21px;line-height:1.5;margin:0}
+.seek{border:1px solid #a96844;background:#fff8ef;border-radius:5px;padding:4px 12px;font-size:14px;font-weight:700;color:#864e31;font-variant-numeric:tabular-nums}
+.seek:hover{background:#f4e1d0}
+.chapter-body{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.chapter-body.has-slide{grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:start}
+.summary p{margin:0 0 14px}
+.summary p:last-child{margin-bottom:0}
+.summary strong{color:#5a3422}
+.summary h4{font-size:17px;margin:20px 0 8px}
+.summary ol,.summary ul{margin:0 0 14px;padding-left:1.4em}
+.summary li{margin:0 0 6px}
+.summary li ul{margin:4px 0 0}
+.summary details{margin:4px 0 14px}
+.summary details > summary{cursor:pointer;display:inline-block;font-size:15px;font-weight:700;color:var(--accent);padding:4px 0 6px;list-style:none;border-bottom:1px solid #d7b293;line-height:1.6}
+.summary details > summary::-webkit-details-marker{display:none}
+.summary details > summary .expand-label::after{content:' ＋';padding-left:4px}
+.summary details > summary .collapse-label{display:none}
+.summary details > summary .collapse-label::after{content:' −';padding-left:4px}
+.summary details[open] > summary .expand-label{display:none}
+.summary details[open] > summary .collapse-label{display:inline}
+.expanded-copy{margin-top:14px;border-left:3px solid #ead8c8;padding-left:14px}
+.collapse-end{margin-top:4px;border:0;background:none;padding:4px 0;font-size:15px;font-weight:700;color:var(--accent);border-bottom:1px solid #d7b293}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+figure{margin:0}
+.thumb{display:block;width:100%;padding:0;border:1px solid #e5d8ca;border-radius:5px;background:#fff;overflow:hidden;position:relative;line-height:0}
+.thumb img{display:block;width:100%;height:auto}
+.enlarge{position:absolute;right:6px;bottom:6px;background:#70543dea;color:#fff;font-size:12px;padding:3px 7px;border-radius:3px;line-height:1.5}
+figcaption{font-size:12px;color:#9a836d;margin-top:6px;line-height:1.5}
+.guide{margin-top:18px;background:#f8efe4;border-left:5px solid #b97852;border-radius:4px;padding:12px 16px}
+.guide h4{margin:0 0 6px;font-size:15px;color:#7e462c}
+.guide p,.guide ul{margin:0}
+.guide ul{padding-left:1.3em}
+.flow{margin:0;padding-left:1.5em}
+.flow li{margin:0 0 8px}
+.work-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.work-links a{display:inline-block;background:#fff8ef;border:1px solid #a96844;border-radius:5px;padding:6px 12px;text-decoration:none;font-weight:700;font-size:14px}
+.log-note{margin:16px 0 0}
+dialog{width:min(1200px,96vw);max-height:94vh;border:0;border-radius:8px;padding:0;background:#fffaf3;color:var(--ink);box-shadow:0 20px 100px #0005;overflow:auto}
+dialog[open]{display:flex;flex-direction:column}
+.dialog-bar{flex-shrink:0}
+dialog::backdrop{background:#2c2319d9}
+.dialog-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px}
+.dialog-bar p{margin:0;font-weight:700;line-height:1.5}
+.close{border:1px solid #d9c3ae;border-radius:4px;padding:6px 12px;background:#fff;white-space:nowrap}
+.image-scroll{overflow:auto;padding:0 12px 12px}
+.image-scroll img{display:block;width:100%;height:auto}
+.dialog-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.dialog-actions a{font-size:14px;white-space:nowrap}
+footer{width:min(100% - 32px,1040px);margin:auto;border-top:1px solid var(--line);padding:18px 0 28px;color:var(--muted);font-size:13px}
+.back-to-list{margin:14px 0 0}
+.back-to-list a{display:inline-block;font-weight:700;font-size:15px}
+footer .back-to-list{margin:0 0 8px}
+.lesson-nav{margin:34px 0 8px;display:grid;gap:14px}
+.lesson-nav .panel{display:grid;gap:8px}
+.lesson-nav h2{font-size:20px;margin:0}
+.next-link{display:inline-block;justify-self:start;background:#9b5e3b;color:#fff;border-radius:5px;padding:8px 16px;text-decoration:none;font-weight:700}
+.next-link:hover{background:#7f462c}
+.next-preparing{display:inline-block;justify-self:start;font-weight:700;color:#6d5b4c;background:#efe4d8;border:1px solid #dcc9b6;border-radius:999px;padding:4px 14px}
+.lesson-nav .booking-link{display:inline-block;justify-self:start;background:#fff;color:#864e31;border:2px solid #9b5e3b;border-radius:5px;padding:6px 14px;text-decoration:none;font-weight:700}
+
+@media(max-width:760px){
+ h1{font-size:25px}
+ .dialog-bar{flex-wrap:wrap;padding:10px 12px}
+ .dialog-bar p{flex:1 1 100%}
+ .dialog-actions{width:100%;justify-content:space-between}
+ .top-inner,main,footer{width:min(100% - 24px,1040px)}
+ .chapter-list{grid-template-columns:1fr}
+ .chapter-list button{grid-template-columns:2em 4.8em minmax(0,1fr);padding:9px 10px}
+ .chapter{padding:18px 16px 20px}
+ .chapter-body.has-slide{grid-template-columns:minmax(0,1fr)}
+ figure{max-width:420px}
+ .panel{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+  <div class="top-inner">
+    <p class="eyebrow">第1回</p>
+    <h1>「人が動ける言葉」<span class="nowrap">とは何か</span></h1>
+    <p class="course">人を動かす立場になった人のための やわらかロジカルシンキング</p>
+    <p class="back-to-list"><a href="../learn/index.html">← 学習ページの一覧へ戻る</a></p>
+  </div>
+</header>
+
+<main id="main">
+  <section aria-label="講義動画" id="video-section">
+    <div class="player-wrap">
+      <video id="lecture-video" data-media-key="lesson01" controls preload="metadata" playsinline>
+        <source data-file="../media/lesson01.mp4" type="video/mp4">
+        お使いのブラウザでは動画を再生できません。
+      </video>
+    </div>
+    <p class="video-status" id="video-status" aria-live="polite"></p>
+  </section>
+
+  <section id="chapters" aria-labelledby="chapters-title">
+    <h2 id="chapters-title">チャプター</h2>
+    <div class="panel">
+      <ol class="chapter-list">
+        <li><button type="button" data-time="0" data-chapter="1"><span class="ch-no">1</span><span class="ch-time">00:00:00</span><span>「人が動ける言葉」とは何か</span></button></li>
+        <li><button type="button" data-time="177.4" data-chapter="2"><span class="ch-no">2</span><span class="ch-time">00:02:57</span><span>どう伝えるか</span></button></li>
+        <li><button type="button" data-time="592.266667" data-chapter="3"><span class="ch-no">3</span><span class="ch-time">00:09:52</span><span>どう考えるか</span></button></li>
+        <li><button type="button" data-time="923.866667" data-chapter="4"><span class="ch-no">4</span><span class="ch-time">00:15:23</span><span>個性とは何か</span></button></li>
+        <li><button type="button" data-time="1287.533333" data-chapter="5"><span class="ch-no">5</span><span class="ch-time">00:21:27</span><span>自分を動かす2つのトリガー</span></button></li>
+        <li><button type="button" data-time="1778.9" data-chapter="6"><span class="ch-no">6</span><span class="ch-time">00:29:38</span><span>自分の体験を振り返る</span></button></li>
+        <li><button type="button" data-time="1945.266667" data-chapter="7"><span class="ch-no">7</span><span class="ch-time">00:32:25</span><span>自分が大事にしているものを見つける</span></button></li>
+      </ol>
+      <p class="hint">チャプターを選ぶと、動画がそのチャプターの開始位置へ移動します。</p>
+    </div>
+  </section>
+
+  <section id="summaries" aria-labelledby="summaries-title">
+    <h2 id="summaries-title">チャプターごとの講義の要約</h2>
+    <p class="hint" style="margin:-4px 0 16px">講義の要約は、講師の発言をもとに編集したものです。</p>
+
+    <article class="chapter" id="chapter-1">
+      <div class="chapter-head">
+        <h3>チャプター1　「人が動ける言葉」とは何か</h3>
+        <button class="seek" type="button" data-time="0" data-chapter="1">▶ 00:00:00 から見る</button>
+      </div>
+      <div class="chapter-body has-slide">
+        <figure>
+          <button class="thumb" type="button" data-image="slides/ch01-slide-06.png" data-title="講義編・スライド6　なぜ「人が動ける言葉」は難しいのか" aria-label="講義編・スライド6を拡大">
+            <img src="slides/ch01-slide-06.png" alt="講義編・スライド6。どう感じるか、どう考えるか、どう伝えるかの先に、人が動ける言葉がある。" width="1200" height="900">
+            <span class="enlarge">＋ 拡大する</span>
+          </button>
+          <figcaption>講義編・スライド6</figcaption>
+        </figure>
+        <div class="summary">
+          <p><strong>人が動ける言葉になるまでには、「どう感じるか」「どう考えるか」「どう伝えるか」という3つの段階があり、それぞれに難しさがあります。</strong></p>
+          <details class="read-more">
+            <summary><span class="expand-label">続きを読む</span><span class="collapse-label">閉じる</span><span class="sr-only">：チャプター1の詳しい説明</span></summary>
+            <div class="expanded-copy">
+              <p>この講座のゴールは、自分の中にある経験や問題意識を、上司・部下・チームに伝わり、人が動ける言葉に変えていくことです。そのために、自分が何を大事にしてどう判断しているのか、自分の強みや価値の出し方、何に違和感やモヤモヤを感じるのかを明らかにします。自分のことを知るからこそ、人のものにも興味が湧き、相手を育てたいと思えるようになります。</p>
+              <p>話す順番だけを整えても、自分が何をしたいのかが言葉になっていなければ、相手が動ける説明にはなりません。仕事を回すことに追われると、行動の前にあった感情や思考を意識しなくなり、「やるからやる」になりやすいからです。</p>
+              <button class="collapse-end" type="button">閉じる<span class="sr-only">：チャプター1の詳しい説明</span></button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </article>
+
+    <article class="chapter" id="chapter-2">
+      <div class="chapter-head">
+        <h3>チャプター2　どう伝えるか</h3>
+        <button class="seek" type="button" data-time="177.4" data-chapter="2">▶ 00:02:57 から見る</button>
+      </div>
+      <div class="chapter-body has-slide">
+        <figure>
+          <button class="thumb" type="button" data-image="slides/ch02-slide-09.png" data-title="講義編・スライド9　自分と相手の要素の違いを明らかにする" aria-label="講義編・スライド9を拡大">
+            <img src="slides/ch02-slide-09.png" alt="講義編・スライド9。自分と相手にそれぞれ4つの要素があり、コミュニケーションのキャッチボールの中で違いを明らかにする。" width="1200" height="900">
+            <span class="enlarge">＋ 拡大する</span>
+          </button>
+          <figcaption>講義編・スライド9</figcaption>
+        </figure>
+        <div class="summary">
+          <p><strong>相手に伝えるときは、現場の状況・事実、自分なりの解釈、何をしたいのかという判断・提案、実行計画・アクションプランの4つをそろえます。相手にも同じ4つの要素があるので、対話の中で、どこに違いがあるのかを明らかにします。</strong></p>
+          <details class="read-more">
+            <summary><span class="expand-label">続きを読む</span><span class="collapse-label">閉じる</span><span class="sr-only">：チャプター2の詳しい説明</span></summary>
+            <div class="expanded-copy">
+              <p>普段の伝え方の癖によって、どこかが弱くなります。分析は得意でも「何がしたいのか」が弱いと、「あとはあなたが考えてください」と相手に投げることになります。反対に、「こうしてほしい」はあっても、背景や目的、判断基準が弱いと、相手にはただ「やれ」と言われているように感じられます。時間がないと、行動に直結するところばかりになりがちです。</p>
+              <p>私たちは、行動の結論であるアクションプランのところで話をしがちです。結論が食い違うときは、「私はこういう背景があって、これをしようと思った。あなたには、そういう背景があるんですね」と、見ている現実や解釈の違いに戻って確認します。忙しく、オンラインの会議が多いと、こうした対話は難しくなります。そうした方が確実によいのですが、なかなかできません。そこにも、どう伝えるかの難しさがあります。</p>
+              <button class="collapse-end" type="button">閉じる<span class="sr-only">：チャプター2の詳しい説明</span></button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </article>
+
+    <article class="chapter" id="chapter-3">
+      <div class="chapter-head">
+        <h3>チャプター3　どう考えるか</h3>
+        <button class="seek" type="button" data-time="592.266667" data-chapter="3">▶ 00:09:52 から見る</button>
+      </div>
+      <div class="chapter-body has-slide">
+        <figure>
+          <button class="thumb" type="button" data-image="slides/ch03-slide-13.png" data-title="講義編・スライド13　思考と感情は言葉になっていない" aria-label="講義編・スライド13を拡大">
+            <img src="slides/ch03-slide-13.png" alt="講義編・スライド13。PDCAの中で、思考と感情は本人の頭の中にあり、言葉になっていないと本人も意識していない。実行に時間がかかり、「やるからやる」になりやすい。" width="1200" height="900">
+            <span class="enlarge">＋ 拡大する</span>
+          </button>
+          <figcaption>講義編・スライド13</figcaption>
+        </figure>
+        <div class="summary">
+          <p><strong>行動の前には、感情と思考があります。ところが、感情と思考は頭の中にしかなく、言葉になっていないと、本人も意識しにくいものです。</strong></p>
+          <details class="read-more">
+            <summary><span class="expand-label">続きを読む</span><span class="collapse-label">閉じる</span><span class="sr-only">：チャプター3の詳しい説明</span></summary>
+            <div class="expanded-copy">
+              <p>見たこと、聞いたこと、体験したことは、自分というフィルターを通って内面に入ります。そこで「良さそうだ」「嫌だ」と感情が動き、そのうえで思考が働き、行動になります。</p>
+              <p>仕事のPDCAでも同じことが起きています。「実行しての感触」は、うまくいってうれしい、うまくいかなくて悔しい、このままで大丈夫かと不安になる、といった感情です。不安だから次は準備しておこう、悔しいから次はこうしてみよう、と、その感情が次の考えにつながります。</p>
+              <p>実行には時間がかかるため、言葉になっていない感情や思考は、言語化される前に意識から流れていきます。そのため「やるからやる」になりやすく、何をするかは考えられても、なぜやるのかは自分でも本音が分からないことがあります。</p>
+              <button class="collapse-end" type="button">閉じる<span class="sr-only">：チャプター3の詳しい説明</span></button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </article>
+
+    <article class="chapter" id="chapter-4">
+      <div class="chapter-head">
+        <h3>チャプター4　個性とは何か</h3>
+        <button class="seek" type="button" data-time="923.866667" data-chapter="4">▶ 00:15:23 から見る</button>
+      </div>
+      <div class="chapter-body has-slide">
+        <figure>
+          <button class="thumb" type="button" data-image="slides/ch04-slide-15.png" data-title="講義編・スライド15　個性がフィルターである" aria-label="講義編・スライド15を拡大">
+            <img src="slides/ch04-slide-15.png" alt="講義編・スライド15。フィルター自体が個性。コップに水が半分入っている状態を、半分も入っていると見るのが楽観的、半分しか入っていないと見るのが悲観的。それぞれのメリットとデメリット。" width="1200" height="900">
+            <span class="enlarge">＋ 拡大する</span>
+          </button>
+          <figcaption>講義編・スライド15</figcaption>
+        </figure>
+        <div class="summary">
+          <p><strong>個性とは、自分特有の感じ方、考え方、ものの見方、捉え方というフィルターです。同じものを見ても感じ方が違うのは、このフィルターが違うからです。</strong></p>
+          <details class="read-more">
+            <summary><span class="expand-label">続きを読む</span><span class="collapse-label">閉じる</span><span class="sr-only">：チャプター4の詳しい説明</span></summary>
+            <div class="expanded-copy">
+              <p>コップに半分入った水を見て、「半分も入っている」と楽観的に捉える人と、「半分しか入っていない」と悲観的に捉える人がいます。これは良し悪しではありません。楽観的な見方は前に進みやすい一方で、見落としが多くなります。悲観的な見方は着実に進めて間違いが少ない一方で、進みが遅くなります。両方の人が組織にいるから、組織はうまく回ります。</p>
+              <p>このフィルターを通じて、好き・嫌い、関心がある・ない、やりたい・やりたくないという感情が生まれ、行動につながります。やらないことや反抗することも、その反応から生まれる行動です。</p>
+              <p>刺激や行動は、見て聞いて確認できます。しかし、自分がどう感じ、どう考えたのかは、自分の中にしかありません。はっきりとは分からないその感覚が、行動のきっかけになっています。</p>
+              <button class="collapse-end" type="button">閉じる<span class="sr-only">：チャプター4の詳しい説明</span></button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </article>
+
+    <article class="chapter" id="chapter-5">
+      <div class="chapter-head">
+        <h3>チャプター5　自分を動かす2つのトリガー</h3>
+        <button class="seek" type="button" data-time="1287.533333" data-chapter="5">▶ 00:21:27 から見る</button>
+      </div>
+      <div class="chapter-body has-slide">
+        <figure>
+          <button class="thumb" type="button" data-image="slides/ch05-slide-22.png" data-title="講義編・スライド22　「どう感じ」「どう考え」「どう伝える」がそろうと" aria-label="講義編・スライド22を拡大">
+            <img src="slides/ch05-slide-22.png" alt="講義編・スライド22。自分らしさ・個性と組織のビジョン・方針が重なった部分が、この組織で自分がやりたいこと。どう感じる、どう考える、どう伝えるがそろうと、人が動ける言葉になる。" width="1200" height="900">
+            <span class="enlarge">＋ 拡大する</span>
+          </button>
+          <figcaption>講義編・スライド22</figcaption>
+        </figure>
+        <div class="summary">
+          <p><strong>自分を動かすきっかけには2つあります。自分らしさから生まれる「楽しい」「やりたい」と、義務・役割・責任や常識から生まれる「やらねばならない」「やったほうが得」です。</strong></p>
+          <details class="read-more">
+            <summary><span class="expand-label">続きを読む</span><span class="collapse-label">閉じる</span><span class="sr-only">：チャプター5の詳しい説明</span></summary>
+            <div class="expanded-copy">
+              <p>楽しい、やりたいと思うと、楽に行動できます。私にとっては、仕事のことを考えるのがとても楽しいので、散歩中にアイデアが湧くと、書き留めたくて帰ってきてしまいます。一方、義務・役割・責任から動くときは、頑張らないと行動できません。締め切りに追われて自分にむち打ち、疲れに気づかないまま倒れることもあります。私は、よく倒れるんです。</p>
+              <p>義務・役割・責任は、組織の方針や上司から伝えられるため、言葉になりやすく、自覚もしやすいものです。自分らしさから生まれる「やりたい」「これは嫌だ」は自分の中にしかなく、言葉になりにくいため、しんどいときや焦っているときほど、義務のほうが前に出ます。</p>
+              <button class="collapse-end" type="button">閉じる<span class="sr-only">：チャプター5の詳しい説明</span></button>
+            </div>
+          </details>
+          <p>そこで、自分の感じ方を言葉にして、組織のビジョン・方針と重なる部分を探します。重なりが見つかると、「この組織で私はこれをやりたい」と胸を張って言えるようになります。自分がやりたいことという「なぜ」があるから、何をするかが決まり、どう働きかけるかが機能します。<strong>「どう感じるか」「どう考えるか」「どう伝えるか」がそろうことで、人が動ける言葉になります。</strong></p>
+        </div>
+      </div>
+    </article>
+
+    <article class="chapter" id="chapter-6">
+      <div class="chapter-head">
+        <h3>チャプター6　自分の体験を振り返る</h3>
+        <button class="seek" type="button" data-time="1778.9" data-chapter="6">▶ 00:29:38 から見る</button>
+      </div>
+      <div class="chapter-body">
+        <div class="summary">
+          <p>このチャプターでは、次のワークに向けて、3つの体験を振り返ります。</p>
+          <ol>
+            <li><strong>私の原点となる挫折体験。</strong> 必ずしも挫折でなくてもよく、原点となるような出来事で構いません。</li>
+            <li><strong>これまでの人生で最高に「やったー！！」と思ったこと。</strong> 仕事でも、プライベートでも、学生時代や子どものときの出来事でも構いません。</li>
+            <li><strong>今回の受講動機。</strong> どういう出来事をきっかけに、どう感じて、受講したいと思ったのかを、エピソードを添えて書きます。</li>
+          </ol>
+          <p>その出来事と、そこでどう感じたかを文章にします。文章は、長く詳しいほうが後々役に立ちます。時間が取れない場合は、少なくとも1と2について、どんな出来事で、そのときどんな気持ちだったのかをメモしておきます。</p>
+          <p>あわせて、<strong>仕事ログ・感情ログ</strong>を始めます。毎日数行でもよいので、モヤっとしたこと、うまくいったこと、判断に迷ったこと、放っておけないと思ったこと、誰かとのやり取りで引っかかったことなど、感じたことを残します。仕事以外のことでも構いません。いつ、どこで、何に対して、どのように感じたのかを書き、出来事だけでなく、自分の気持ちもしっかり書くことが大事です。</p>
+          <div class="guide">
+            <h4>学習の進め方</h4>
+            <ul>
+              <li><strong>チャプター6を見たら、3つの体験を思い出し、文章にしてからチャプター7へ進んでください。</strong></li>
+              <li>仕事ログ・感情ログは、提出も発表もしません。人に見せるものではないので、思うままに書いて構いません。形式は自由です。パソコンやスマートフォンで書いても構いません。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="chapter" id="chapter-7">
+      <div class="chapter-head">
+        <h3>チャプター7　自分が大事にしているものを見つける</h3>
+        <button class="seek" type="button" data-time="1945.266667" data-chapter="7">▶ 00:32:25 から見る</button>
+      </div>
+      <div class="chapter-body has-slide">
+        <figure>
+          <button class="thumb" type="button" data-image="slides/ch07-feedback-slide-05.png" data-title="フィードバック編・スライド5　ワークのやり方" aria-label="フィードバック編・スライド5を拡大">
+            <img src="slides/ch07-feedback-slide-05.png" alt="フィードバック編・スライド5。ワークのやり方。ステップ1でそれぞれの体験で自分が大事にしていたものを文章にし、ステップ2で自分らしい言葉にしるしをつけ、ステップ3で言葉を抜き出して仮の言葉にする。" width="1200" height="900">
+            <span class="enlarge">＋ 拡大する</span>
+          </button>
+          <figcaption>フィードバック編・スライド5　<a href="#" class="seek-inline" data-time="2465.136667">追加説明 00:41:05 から見る</a></figcaption>
+        </figure>
+        <div class="summary">
+          <p><strong>3つの体験はばらばらに見えますが、その中には自分が大切にしているものの手がかりがあります。体験の共通点を探し、「自分が大事にしているもの（仮説）」を言葉にします。</strong></p>
+          <details class="read-more">
+            <summary><span class="expand-label">続きを読む</span><span class="collapse-label">閉じる</span><span class="sr-only">：チャプター7の詳しい説明</span></summary>
+            <div class="expanded-copy">
+              <p>ネガティブな挫折体験も振り返るのは、個性というフィルターが、ポジティブなときにもネガティブなときにも働いているからです。楽しい、やりたいという反応も、腹が立つ、嫌だ、やりたくないという問題意識も、同じ自分特有の感じ方・考え方から生まれます。出どころが同じなので、どちらの体験にも、大事にしているものが共通して現れます。受講動機のような何気ないところにも、同じものが現れます。</p>
+              <p>私の場合、人が、自分の能力やスキルを発揮しやすい場で、最大限の力を発揮している姿に惹かれ、感動します。Snow Manが他の曲のダンスを3分間で完コピする番組も、私にとってはサッカーのワールドカップと同じような感覚です。反対に、仕事で手を抜いていたり、諦めていたりする姿には腹が立ちます。楽しいと感じることも、腹が立つことも、根っこにある大事にしているものは同じです。</p>
+              <button class="collapse-end" type="button">閉じる<span class="sr-only">：チャプター7の詳しい説明</span></button>
+            </div>
+          </details>
+
+          <div class="work-procedure">
+          <h4>ワークのやり方</h4>
+          <p><strong>ステップ1　それぞれの体験で「自分が大事にしていたもの」を文章にする</strong></p>
+          <p>すでに書いてきた場合は、ステップ2から始めて構いません。もう少し書きたい場合は、ステップ1から始めます。</p>
+          <ul>
+            <li>① 原点となる挫折体験
+              <ul>
+                <li>そのとき、自分は何を大事にしたかったのか？</li>
+                <li>何が損なわれたように感じたのか？</li>
+                <li>本当はどうあってほしかったのか？</li>
+              </ul>
+            </li>
+            <li>② 最高に「やったー！！」と思ったこと
+              <ul>
+                <li>そのとき、何が満たされたのか？</li>
+                <li>自分は何に価値を感じたのか？</li>
+                <li>何がうれしかったのか？</li>
+              </ul>
+            </li>
+            <li>③ 今回の受講動機
+              <ul>
+                <li>今、何に困っているのか？</li>
+                <li>本当はどうなりたいのか？</li>
+                <li>仕事の中で、何を大事にしたいのか？</li>
+              </ul>
+            </li>
+          </ul>
+          <p><strong>ステップ2　「自分らしい」と思う言葉に下線を引く（しるしをつける）</strong><br>①〜③それぞれ、4〜5個にしるしをつけます。あまり考え込まなくて大丈夫です。</p>
+          <p><strong>ステップ3　しるしをつけた言葉を抜き出し、仮の言葉にする</strong><br>抜き出した言葉を、①〜③それぞれでさらに1〜2個に絞ります。3〜6個ほどのキーワードが並んだ状態を見て、「自分が大事にしているものを仮に一言でいうと？」を考えます。</p>
+          <p><strong>うまく一言にまとまらなくても、今の段階ではそれで構いません。</strong> 大事にしているものは一つではないかもしれませんし、講座を受ける中で言葉が変わっていくこともあります。まずは今の自分なりの言葉にしてみてください。うまく言葉にできなかったところも含めて、個人セッションで一緒に考えます。</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="work" aria-labelledby="work-title">
+    <h2 id="work-title">ワークと今後の学習の進め方</h2>
+    <div class="panel">
+      <ol class="flow">
+        <li>チャプター1〜5で、講座の考え方を理解します。</li>
+        <li>チャプター6を視聴します。</li>
+        <li><strong>3つの体験を思い出し、文章にします。</strong></li>
+        <li>チャプター7を視聴します。</li>
+        <li><strong>3つの体験の共通点を探し、自分が大事にしているものを仮の言葉にします。</strong></li>
+        <li>第2回「自分マネジメント」の学習とワークに取り組みます。</li>
+        <li>個人セッション①で、第1回と第2回のワークをもとに理解を深めます。</li>
+      </ol>
+      <ul class="work-links">
+        <li><a href="#chapter-6">チャプター6　3つの体験</a></li>
+        <li><a href="#chapter-7">チャプター7　ワークのやり方</a></li>
+      </ul>
+      <p class="log-note">仕事ログ・感情ログは、提出も発表もしません。人に見せるものではないので、思うままに書いて構いません。形式は自由です。</p>
+    </div>
+  </section>
+
+  <section class="lesson-nav" aria-label="次の学習と個人セッション" data-current-lesson="1">
+    <div class="panel">
+      <h2>個人セッションの予約</h2>
+      <p>初回個人セッションの日程を先に予約し、その日を目標に学習とワークを進めてください。初回個人セッションはキックオフも兼ね、第1回・第2回のワークをもとに理解を深めます。</p>
+      <a class="booking-link" href="https://www.reservestock.jp/inquiry/164264" target="_blank" rel="noopener">個人セッションを予約する</a>
+      <p class="note">予約ページを開き、ページに表示される入力項目に必要事項を記入して送信してください。全5回の個人セッションで同じ予約ページを使います。</p>
+    </div>
+    <div class="panel" id="next-lesson"></div>
+  </section>
+</main>
+
+<footer>
+  <p class="back-to-list"><a href="../learn/index.html">← 学習ページの一覧へ戻る</a></p>
+  <p>第1回オンデマンド学習ページ</p>
+</footer>
+
+<dialog id="slide-dialog" aria-labelledby="image-title">
+  <div class="dialog-bar">
+    <p id="image-title"></p>
+    <div class="dialog-actions">
+      <a id="large-slide-link" href="#" target="_blank" rel="noopener">別のタブで開く</a>
+      <button class="close" type="button">閉じる</button>
+    </div>
+  </div>
+  <div class="image-scroll"><img id="large-slide" alt=""></div>
+</dialog>
+
+<script src="../js/media-player.js"></script>
+<script>
+(() => {
+  const video = document.getElementById('lecture-video');
+  const status = document.getElementById('video-status');
+  const listButtons = [...document.querySelectorAll('.chapter-list button')];
+  const fmt = s => {
+    s = Math.max(0, Math.floor(s));
+    const h = String(Math.floor(s / 3600)).padStart(2, '0');
+    const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+    const sec = String(s % 60).padStart(2, '0');
+    return `${h}:${m}:${sec}`;
+  };
+  function mark(chapter) {
+    listButtons.forEach(b => {
+      if (chapter && b.dataset.chapter === String(chapter)) b.setAttribute('aria-current', 'true');
+      else b.removeAttribute('aria-current');
+    });
+  }
+  function seekTo(time, chapter, play) {
+    const apply = () => {
+      video.currentTime = time;
+      status.textContent = `動画を ${fmt(time)} に移動しました。`;
+      if (play) {
+        const p = video.play();
+        if (p && p.catch) p.catch(() => {});
+      }
+    };
+    if (video.readyState >= 1) apply();
+    else video.addEventListener('loadedmetadata', apply, { once: true });
+    if (chapter) mark(chapter);
+    document.getElementById('video-section').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+  document.addEventListener('click', e => {
+    const seeker = e.target.closest('[data-time]');
+    if (seeker) {
+      e.preventDefault();
+      seekTo(Number(seeker.dataset.time), seeker.dataset.chapter || null, true);
+      return;
+    }
+    const thumb = e.target.closest('[data-image]');
+    if (thumb) {
+      document.getElementById('large-slide').src = thumb.dataset.image;
+      document.getElementById('large-slide-link').href = thumb.dataset.image;
+      document.getElementById('large-slide').alt = thumb.querySelector('img').alt;
+      document.getElementById('image-title').textContent = thumb.dataset.title;
+      document.getElementById('slide-dialog').showModal();
+    }
+  });
+  video.addEventListener('timeupdate', () => {
+    let current = null;
+    listButtons.forEach(b => { if (video.currentTime + 0.05 >= Number(b.dataset.time)) current = b.dataset.chapter; });
+    mark(current);
+  });
+  video.addEventListener('error', () => {
+    status.textContent = '動画を読み込めませんでした。動画ファイルの場所を確認してください。';
+  });
+  document.querySelectorAll('.collapse-end').forEach(button => {
+    button.addEventListener('click', () => {
+      const details = button.closest('details');
+      details.open = false;
+      details.querySelector('summary').focus();
+    });
+  });
+  const dialog = document.getElementById('slide-dialog');
+  dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', e => {
+    if (e.target === dialog) {
+      const r = dialog.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+    }
+  });
+})();
+</script>
+
+<script src="../learn/lessons.js"></script>
+<script>
+(() => {
+  const nav = document.querySelector('[data-current-lesson]');
+  const target = document.getElementById('next-lesson');
+  if (!nav || !target) return;
+  const current = Number(nav.dataset.currentLesson);
+  const next = (window.COHORT2_LESSONS || []).find(l => l.number === current + 1);
+  if (!next) return;
+  const h = document.createElement('h2');
+  h.textContent = '次の講義';
+  target.appendChild(h);
+  if (next.status === 'available' && next.href) {
+    const a = document.createElement('a');
+    a.className = 'next-link';
+    a.href = next.href;
+    a.textContent = '第' + next.number + '回へ進む';
+    target.appendChild(a);
+    const p = document.createElement('p');
+    p.textContent = '第' + next.number + '回「' + next.title + '」';
+    target.appendChild(p);
+  } else {
+    const s = document.createElement('span');
+    s.className = 'next-preparing';
+    s.textContent = '第' + next.number + '回へ進む（準備中）';
+    target.appendChild(s);
+    const p = document.createElement('p');
+    p.textContent = '第' + next.number + '回「' + next.title + '」は準備中です。公開したら、学習ページの一覧に追加します。';
+    target.appendChild(p);
+  }
+})();
+</script>
+</body>
+</html>

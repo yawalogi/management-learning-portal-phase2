@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>学習ページ｜人を動かす立場になった人のための やわらかロジカルシンキング</title>
+<link rel="stylesheet" href="../js/gate.css">
+<script src="../js/gate.js"></script>
+<style>
+:root{font-family:"Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;color:#3d3128;background:#f6efe7;--ink:#3d3128;--accent:#9b5433;--soft:#fcf5ec;--line:#dfcdbd;--muted:#786a5d;--paper:#fffdf9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;line-height:1.85;overflow-x:hidden}
+a{color:#864e31}
+a:focus-visible,button:focus-visible{outline:3px solid #557a85;outline-offset:3px}
+.skip{position:fixed;top:-80px;left:8px;background:#fff;padding:10px 14px;z-index:20}
+.skip:focus{top:8px}
+.hero{background:#fcf5ed;border-top:7px solid #cc8c65;border-bottom:1px solid var(--line)}
+.hero picture,.hero img{display:block;width:100%;height:auto}
+.hero-title{width:min(100% - 32px,1040px);margin:0 auto;padding:18px 0 22px}
+.eyebrow{margin:0 0 4px;color:var(--accent);font-weight:700;font-size:14px}
+h1{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:clamp(25px,4vw,38px);line-height:1.4;margin:0;letter-spacing:.03em}
+main{width:min(100% - 32px,1040px);margin:auto;padding-bottom:48px}
+section{margin-top:38px;scroll-margin-top:16px}
+h2{font-size:clamp(21px,3vw,26px);line-height:1.45;margin:0 0 14px;padding-bottom:8px;border-bottom:3px solid #cc8c65}
+h3{font-size:19px;line-height:1.5;margin:0 0 8px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:20px 22px}
+.panel p:last-child{margin-bottom:0}
+nav.toc ul{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:22px 0 0;list-style:none}
+nav.toc a{display:inline-block;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:5px 12px;text-decoration:none;font-weight:700;font-size:14px}
+.flow{margin:0;padding-left:1.5em}
+.flow li{margin:0 0 8px}
+.step{margin:22px 0 10px;background:#f1e2d2;border-radius:6px;padding:10px 16px}
+.step h3{margin:0;font-size:17px}
+.lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lesson{background:var(--paper);border:1px solid var(--line);border-top:7px solid #9d5b3b;border-radius:6px;padding:18px 20px;min-width:0}
+.lesson p{margin:0 0 12px}
+.lesson-no{margin:0 0 2px;color:var(--accent);font-weight:700;font-size:14px}
+.lesson a.open{display:inline-block;background:#9b5e3b;color:#fff;border-radius:5px;padding:7px 14px;text-decoration:none;font-weight:700}
+.lesson a.open:hover{background:#7f462c}
+.status{display:inline-block;font-weight:700;font-size:14px;color:#6d5b4c;background:#efe4d8;border:1px solid #dcc9b6;border-radius:999px;padding:3px 12px}
+.preparing{border-top-color:#cbb6a3}
+.note{color:var(--muted);font-size:14px}
+.blank{display:inline-block;min-width:12em;border-bottom:1px dashed #a98a72;color:var(--muted)}
+.booking-link{display:inline-block;background:#9b5e3b;color:#fff;border-radius:5px;padding:8px 16px;text-decoration:none;font-weight:700}
+.booking-top{margin-top:24px;background:#fff7ee;border:2px solid #cc8c65}
+.booking-top h2{border-bottom:0;margin-bottom:6px;padding-bottom:0}
+.booking-actions{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:12px}
+footer{width:min(100% - 32px,1040px);margin:auto;border-top:1px solid var(--line);padding:18px 0 28px;color:var(--muted);font-size:13px}
+@media(max-width:760px){
+  main,footer,.hero-title{width:min(100% - 24px,1040px)}
+  .lessons{grid-template-columns:minmax(0,1fr)}
+  .panel,.lesson{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="hero">
+  <picture>
+    <source media="(max-width: 760px)" srcset="../assets/header-mobile.png">
+    <img src="../assets/header-pc.png" width="1923" height="818" alt="人を動かす立場になった人のための やわらかロジカルシンキング。「何がしたいのか」を言葉にし、人と仕事を動かす技術">
+  </picture>
+  <div class="hero-title">
+    <p class="eyebrow">受講者向けの学習ページ</p>
+    <h1>人を動かす立場になった人のための やわらかロジカルシンキング</h1>
+  </div>
+</header>
+
+<main id="main">
+  <nav class="toc" aria-label="ページ内の案内">
+    <ul>
+      <li><a href="#how">学習の進め方</a></li>
+      <li><a href="#lessons">全8回の講義</a></li>
+      <li><a href="#sessions">個人セッションの予約</a></li>
+      <li><a href="#contact">問い合わせ</a></li>
+    </ul>
+  </nav>
+
+  <section id="booking-first" class="panel booking-top" aria-labelledby="booking-first-title">
+    <h2 id="booking-first-title">はじめに、初回個人セッションの日程を予約してください</h2>
+    <p>学習を始める前に、初回個人セッションの日程を確保してください。予約した日を目標に、第1回と第2回の学習とワークを進めます。</p>
+    <p>初回個人セッションは、キックオフも兼ねます。第1回・第2回のワークをもとに理解を深めながら、今後の学習の進め方や、残りの個人セッションの日程の目安も一緒に相談します。</p>
+    <div class="booking-actions">
+      <a class="booking-link" href="https://www.reservestock.jp/inquiry/164264" target="_blank" rel="noopener">個人セッションを予約する</a>
+      <a href="#sessions">予約方法を見る</a>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <h2 id="how-title">学習の進め方</h2>
+    <div class="panel">
+      <p>講義動画と実践ワークを、ご自身のペースで進めます。個人セッションをはさみながら、学びを自分の仕事へつなげていきます。</p>
+      <ol class="flow">
+        <li>講義動画を見る</li>
+        <li>自分の経験を使ってワークする</li>
+        <li>実際の仕事で考えたり、使ったりしてみる</li>
+        <li>個人セッションで言葉を検証・更新する</li>
+        <li>次のテーマへ進む</li>
+      </ol>
+      <p>はじめに初回個人セッションの日程を予約し、その日を目標に第1回と第2回の学習ページを開いてください。動画を見て、各ページにあるワークに取り組みます。うまく言葉にならなかったところも、個人セッションで一緒に整理できます。</p>
+      <p>第3回以降の講義は、準備ができたものから順次このページに追加します。</p>
+    </div>
+  </section>
+
+  <section id="lessons" aria-labelledby="lessons-title">
+    <h2 id="lessons-title">全8回の講義</h2>
+    <div id="lesson-list"></div>
+    <div class="step"><h3>実践編　ドキュメンテーション</h3></div>
+    <article class="lesson preparing">
+      <h3>考えたことを、実際に使える資料にする</h3>
+      <p>本編8回のあとに、整理した内容を文書やスライドに仕上げます。</p>
+      <span class="status">準備中</span>
+    </article>
+  </section>
+
+  <section id="sessions" aria-labelledby="sessions-title">
+    <h2 id="sessions-title">個人セッションの予約</h2>
+    <div class="panel">
+      <p>個人セッションは、1回60分で、全5回です。5回とも同じ予約ページを使います。</p>
+      <p>初回の個人セッション①は、キックオフも兼ねます。第1回・第2回で出てきた経験や感情を振り返り、「自分が大事にしているもの」「本当はどうしたかったのか」を、自分の言葉として整理します。今後の学習の進め方や、残りの個人セッションの日程の目安も、この回で相談します。</p>
+      <p>先に初回個人セッションの日程を予約してください。予約した日までに、第1回と第2回の動画を見て、それぞれの学習ページにあるワークに取り組んでください。</p>
+      <h3>予約方法</h3>
+      <p id="booking-area"><a class="booking-link" href="https://www.reservestock.jp/inquiry/164264" target="_blank" rel="noopener">個人セッションを予約する</a></p>
+      <p id="booking-note">予約ページを開き、ページに表示される入力項目に必要事項を記入して送信してください。日程の調整や変更が必要なときは、受講開始のご案内メールに返信してください。</p>
+      <p class="note">予約ページ：<a href="https://www.reservestock.jp/inquiry/164264" target="_blank" rel="noopener">https://www.reservestock.jp/inquiry/164264</a></p>
+      <h3>5回の個人セッション</h3>
+      <ol>
+        <li>個人セッション①　第1回・第2回のあと</li>
+        <li>個人セッション②　第3回・第4回のあと</li>
+        <li>個人セッション③　第5回・第6回のあと</li>
+        <li>個人セッション④　第7回・第8回のあと</li>
+        <li>個人セッション⑤　実践編のあと</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">問い合わせ</h2>
+    <div class="panel">
+      <p>講義やワークでわからないこと、学習ページが開けないこと、個人セッションの日程については、受講開始のご案内メールに返信してお問い合わせください。</p>
+      <p class="note">問い合わせの際は、講義の回と、試したことや止まった箇所を添えていただけると確認しやすくなります。</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>人を動かす立場になった人のための やわらかロジカルシンキング</p>
+</footer>
+
+<script src="lessons.js"></script>
+<script>
+(() => {
+  const list = document.getElementById("lesson-list");
+  const lessons = window.COHORT2_LESSONS || [];
+  let currentStep = "";
+  let grid = null;
+  lessons.forEach((lesson) => {
+    if (lesson.step !== currentStep) {
+      currentStep = lesson.step;
+      const step = document.createElement("div");
+      step.className = "step";
+      const heading = document.createElement("h3");
+      heading.textContent = currentStep;
+      step.appendChild(heading);
+      list.appendChild(step);
+      grid = document.createElement("div");
+      grid.className = "lessons";
+      list.appendChild(grid);
+    }
+    const card = document.createElement("article");
+    card.className = "lesson" + (lesson.status === "available" ? "" : " preparing");
+    card.id = "lesson-" + String(lesson.number).padStart(2, "0");
+    card.dataset.lesson = String(lesson.number);
+    card.dataset.status = lesson.status;
+    const no = document.createElement("p");
+    no.className = "lesson-no";
+    no.textContent = "第" + lesson.number + "回";
+    const title = document.createElement("h3");
+    title.textContent = lesson.title;
+    const summary = document.createElement("p");
+    summary.textContent = lesson.summary;
+    card.append(no, title, summary);
+    if (lesson.status === "available" && lesson.href) {
+      const link = document.createElement("a");
+      link.className = "open";
+      link.href = lesson.href;
+      link.textContent = "第" + lesson.number + "回の学習ページへ";
+      card.appendChild(link);
+    } else {
+      const status = document.createElement("span");
+      status.className = "status";
+      status.textContent = "準備中";
+      card.appendChild(status);
+    }
+    grid.appendChild(card);
+  });
+
+  const booking = window.COHORT2_SESSION_BOOKING || {};
+  if (false && booking.url) {
+    const area = document.getElementById("booking-area");
+    const link = document.createElement("a");
+    link.className = "booking-link";
+    link.href = booking.url;
+    link.textContent = booking.label || "初回個人セッションを予約する";
+    area.textContent = "";
+    area.appendChild(link);
+
+  }
+})();
+</script>
+</body>
+</html>
