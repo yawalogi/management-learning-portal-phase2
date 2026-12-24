@@ -91,7 +91,7 @@ dialog::backdrop{background:#2c2319d9}
 .dialog-bar p{margin:0;font-weight:700;line-height:1.5}
 .close{border:1px solid #d9c3ae;border-radius:4px;padding:6px 12px;background:#fff;white-space:nowrap}
 .image-scroll{overflow:auto;padding:0 12px 12px}
-.image-scroll img{display:block;width:100%;height:auto}
+.image-scroll img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(94vh - 130px);margin:0 auto}
 .dialog-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}
 .dialog-actions a{font-size:14px;white-space:nowrap}
 footer{width:min(100% - 32px,1040px);margin:auto;border-top:1px solid var(--line);padding:18px 0 28px;color:var(--muted);font-size:13px}
@@ -120,6 +120,19 @@ footer .back-to-list{margin:0 0 8px}
  .panel{padding:16px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* supplement */
+.supplements{margin:20px 0 0;display:grid;gap:10px}
+.supplement{border:1px dashed #c09a78;border-radius:6px;background:var(--soft)}
+.supplement > summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;position:relative;padding:12px 40px 12px 14px;list-style:none;font-weight:700;line-height:1.6}
+.supplement > summary::-webkit-details-marker{display:none}
+.supplement > summary::after{content:'＋';position:absolute;right:14px;top:12px;color:var(--accent)}
+.supplement[open] > summary::after{content:'−'}
+.supplement-label{font-size:13px;color:#fff;background:#8a5a3c;border-radius:999px;padding:1px 10px;white-space:nowrap}
+.supplement-body{padding:0 16px 16px}
+.supplement-body p{margin:0 0 14px}
+.supplement-body .supplement-note{font-size:14px;color:#6d5b4c}
+.supplement-body .supplement-q{background:#fff;border-left:4px solid #b98764;padding:8px 12px;font-weight:700}
+/* /supplement */
 </style>
 </head>
 <body>
@@ -176,7 +189,7 @@ footer .back-to-list{margin:0 0 8px}
       <div class="chapter-body has-slide">
         <figure>
             <button class="thumb" type="button" data-image="slides/ch01-lecture-slide-04.png" data-title="講義編・スライド4　分かっているけれど、実践できない" aria-label="講義編・スライド4を拡大">
-              <img src="slides/ch01-lecture-slide-04.png" alt="講義編・スライド4。上司や部下とのコミュニケーションのキャッチボールは分かっていても、上司に否定されると腹が立つ、悔しい、凹む。部下に伝わらないとイライラする、落ち込む、自分でやった方が早いと感じる。だから実践できない。" width="1600" height="900">
+              <img src="slides/ch01-lecture-slide-04.png" alt="講義編・スライド4。上司や部下とのコミュニケーションのキャッチボールは分かっていても、上司に否定されると腹が立つ、悔しい、凹む。部下に伝わらないとイライラする、落ち込む、自分でやった方が早いと感じる。だから実践できない。" width="1600" height="1200">
               <span class="enlarge">＋ 拡大する</span>
             </button>
             <figcaption>講義編・スライド4</figcaption>
@@ -206,7 +219,7 @@ footer .back-to-list{margin:0 0 8px}
       <div class="chapter-body has-slide">
         <figure>
           <button class="thumb" type="button" data-image="slides/ch02-lecture-slide-07.png" data-title="講義編・スライド7　頭ではわかっていても、心が納得しないと動けない" aria-label="講義編・スライド7を拡大">
-            <img src="slides/ch02-lecture-slide-07.png" alt="講義編・スライド7。フィルター自体が個性。インプットから、現実をどう捉えたかという感情・動機、何を伝えるかという思考、どういう行動で伝えるかという行動へ続き、現実世界に働きかける。頭での理解は思考、こころでの納得は感情・動機にある。思考だけで自分を動かそうとしても難しい。" width="1600" height="900">
+            <img src="slides/ch02-lecture-slide-07.png" alt="講義編・スライド7。フィルター自体が個性。インプットから、現実をどう捉えたかという感情・動機、何を伝えるかという思考、どういう行動で伝えるかという行動へ続き、現実世界に働きかける。頭での理解は思考、こころでの納得は感情・動機にある。思考だけで自分を動かそうとしても難しい。" width="1600" height="1200">
             <span class="enlarge">＋ 拡大する</span>
           </button>
           <figcaption>講義編・スライド7</figcaption>
@@ -233,7 +246,7 @@ footer .back-to-list{margin:0 0 8px}
       <div class="chapter-body has-slide">
         <figure>
           <button class="thumb" type="button" data-image="slides/ch03-lecture-slide-08.png" data-title="講義編・スライド8　「自分をマネジメントする」とは？" aria-label="講義編・スライド8を拡大">
-            <img src="slides/ch03-lecture-slide-08.png" alt="講義編・スライド8。自分をマネジメントするとは、自分の感情を受け入れること。感情をなかったことにしない。感情をそのまま相手にぶつけることでもない。感情の奥にある素朴な期待・希望・願望を見る。そこに、自分が本当に伝えたいことの動機がある。" width="1600" height="900">
+            <img src="slides/ch03-lecture-slide-08.png" alt="講義編・スライド8。自分をマネジメントするとは、自分の感情を受け入れること。感情をなかったことにしない。感情をそのまま相手にぶつけることでもない。感情の奥にある素朴な期待・希望・願望を見る。そこに、自分が本当に伝えたいことの動機がある。" width="1600" height="1200">
             <span class="enlarge">＋ 拡大する</span>
           </button>
           <figcaption>講義編・スライド8</figcaption>
@@ -261,7 +274,7 @@ footer .back-to-list{margin:0 0 8px}
       <div class="chapter-body has-slide">
         <figure>
           <button class="thumb" type="button" data-image="slides/ch04-lecture-slide-12.png" data-title="講義編・スライド12　なぜネガティブな感情を避けてしまうのか" aria-label="講義編・スライド12を拡大">
-            <img src="slides/ch04-lecture-slide-12.png" alt="講義編・スライド12。ネガティブな感情を避ける理由として、対人関係を悪化させること、良くないという社会通念・価値観、不快であること。ネガティブな感情を相手にぶつけることは避け、相手にぶつける前に自分の中でしっかり向き合う。感情が強く動くとき、伝えたいという動機になり、自分の感情に向き合うことで発信したいことが見えてくる。" width="1600" height="900">
+            <img src="slides/ch04-lecture-slide-12.png" alt="講義編・スライド12。ネガティブな感情を避ける理由として、対人関係を悪化させること、良くないという社会通念・価値観、不快であること。ネガティブな感情を相手にぶつけることは避け、相手にぶつける前に自分の中でしっかり向き合う。感情が強く動くとき、伝えたいという動機になり、自分の感情に向き合うことで発信したいことが見えてくる。" width="1600" height="1200">
             <span class="enlarge">＋ 拡大する</span>
           </button>
           <figcaption>講義編・スライド12</figcaption>
@@ -281,7 +294,20 @@ footer .back-to-list{margin:0 0 8px}
           </details>
         </div>
       </div>
-    </article>
+    <div class="supplements">
+<details class="supplement"><summary><span class="supplement-label">補足解説（動画未収録）</span><span>感情を抑えると、事実を正しく認識できなくなる</span></summary>
+<div class="supplement-body">
+<p class="supplement-note">第1期の講座の質疑応答で、講師がお答えした内容をもとに整えた解説です。この内容は動画には収録していません。</p>
+<p class="supplement-q">質問：仕事に感情、特にネガティブな感情を持ち込んではいけないと思っていました。感情が出てしまうと恥ずかしいと感じます。</p>
+<p>「ネガティブな感情を仕事に持ち込まない」というのは、一般論としてはそうだと思います。ただ、やわロジの考え方では違います。</p>
+<p>ずるいと思う気持ちや、やっかむ気持ちはあって普通です。持つこと自体は、本当は何も恥じることではありません。それが出てしまうというのが、今の自分の現在地です。恥ずかしいと感じていたのは、その気持ち自体ではなく、感情が出てしまったことなのかもしれません。</p>
+<p>判断をするときにも大切なのは、感情を抑えることではありません。感情を自覚することが、事実を正確に認識することにつながります。自分の感情を抑えていると、逆に事実を正しく認識できなくなります。</p>
+<p>第1回で、個性は自分らしいものの見方というフィルターだという話をしました。感情を抑えるというのは、「この感じ方をする自分はおかしい」とすることです。つまり、フィルターの半分は通していても、半分は自分でふたをして、目詰まりを起こしている状態です。すると、自分にとって都合のいい情報しか入ってこなくなり、そもそも認識できなくなります。感情を封じている時点で、入ってくる情報には偏りがかかっているのです。</p>
+<p>現状を正しく認識するとは、心が動かないということではありません。心は動きます。苦しかったり、うれしくて興奮したりします。それがありながら、現実に向き合えることです。感情的にならないというのは、そもそもできないのです。</p>
+<button class="collapse-end" type="button">閉じる<span class="sr-only">：補足解説「感情を抑えると、事実を正しく認識できなくなる」</span></button>
+</div></details>
+</div><!-- /supplements -->
+</article>
 
 
 <article class="chapter" id="chapter-5">
@@ -293,21 +319,21 @@ footer .back-to-list{margin:0 0 8px}
         <div class="slide-stack">
           <figure>
             <button class="thumb" type="button" data-image="slides/ch05-lecture-slide-15.png" data-title="講義編・スライド15　その感情の陰に隠れているのは？" aria-label="講義編・スライド15を拡大">
-              <img src="slides/ch05-lecture-slide-15.png" alt="講義編・スライド15。刺激、ネガティブ反応、感情、思考、行動の流れ。二次感情は「女性でも、年齢が若くても、納得してもらえるようなデータや論理的な資料構成をしたのに！」。一次感情は、素朴な期待・希望・願望で、「私という存在を受け入れてほしいという願望」「お客様の課題解決のお役に立ちたいという希望」。" width="1600" height="900">
+              <img src="slides/ch05-lecture-slide-15.png" alt="講義編・スライド15。刺激、ネガティブ反応、感情、思考、行動の流れ。二次感情は「女性でも、年齢が若くても、納得してもらえるようなデータや論理的な資料構成をしたのに！」。一次感情は、素朴な期待・希望・願望で、「私という存在を受け入れてほしいという願望」「お客様の課題解決のお役に立ちたいという希望」。" width="1600" height="1200">
               <span class="enlarge">＋ 拡大する</span>
             </button>
             <figcaption>講義編・スライド15</figcaption>
           </figure>
           <figure>
             <button class="thumb" type="button" data-image="slides/ch05-lecture-slide-16.png" data-title="講義編・スライド16　一次感情に気づくと、行動の質が変わる" aria-label="講義編・スライド16を拡大">
-              <img src="slides/ch05-lecture-slide-16.png" alt="講義編・スライド16。二次感情からは「もっとロジカルな説明を！！」へ進む。一次感情に気づくと、「お客様が気にされているのはどこですか？」と相手に寄り添い、関わろうとする質問へ進む。" width="1600" height="900">
+              <img src="slides/ch05-lecture-slide-16.png" alt="講義編・スライド16。二次感情からは「もっとロジカルな説明を！！」へ進む。一次感情に気づくと、「お客様が気にされているのはどこですか？」と相手に寄り添い、関わろうとする質問へ進む。" width="1600" height="1200">
               <span class="enlarge">＋ 拡大する</span>
             </button>
             <figcaption>講義編・スライド16</figcaption>
           </figure>
           <figure>
             <button class="thumb" type="button" data-image="slides/ch05-lecture-slide-17.png" data-title="講義編・スライド17　私の失敗談2" aria-label="講義編・スライド17を拡大">
-              <img src="slides/ch05-lecture-slide-17.png" alt="講義編・スライド17。刺激は「受講者が腹落ちしなくてもいいから、本来2日の研修を1日にしてほしい。プロならできるでしょ」。二次感情は恥ずかしい、怒り。思考は無理だがやるべき、行動はやります、結果は「できません」「こういう研修ならどうでしょう？」。一次感情は「この人に認められたい」「よい研修を受講者に届けたい」。" width="1600" height="900">
+              <img src="slides/ch05-lecture-slide-17.png" alt="講義編・スライド17。刺激は「受講者が腹落ちしなくてもいいから、本来2日の研修を1日にしてほしい。プロならできるでしょ」。二次感情は恥ずかしい、怒り。思考は無理だがやるべき、行動はやります、結果は「できません」「こういう研修ならどうでしょう？」。一次感情は「この人に認められたい」「よい研修を受講者に届けたい」。" width="1600" height="1200">
               <span class="enlarge">＋ 拡大する</span>
             </button>
             <figcaption>講義編・スライド17</figcaption>
@@ -343,7 +369,7 @@ footer .back-to-list{margin:0 0 8px}
       <div class="chapter-body has-slide">
         <figure>
           <button class="thumb" type="button" data-image="slides/ch06-lecture-slide-18.png" data-title="講義編・スライド18　一次感情と二次感情" aria-label="講義編・スライド18を拡大">
-            <img src="slides/ch06-lecture-slide-18.png" alt="講義編・スライド18。二次感情について、こころゆくまでなめつくしたうえで、自分に問いかける。それは本当か。いつもそうなのか。同じ状況でそういう気持ちにならないときはないか。ほかの状況でもそんな風に感じるのだろうか。客観的に観て、みんながそんな風に感じるのだろうか。自分が守ろうとしている、見ないようにしている弱い自分、都合の悪い自分とはどんな自分か。その先に、素朴に持っている希望・期待・願望である一次感情が見えてくる。" width="1600" height="900">
+            <img src="slides/ch06-lecture-slide-18.png" alt="講義編・スライド18。二次感情について、こころゆくまでなめつくしたうえで、自分に問いかける。それは本当か。いつもそうなのか。同じ状況でそういう気持ちにならないときはないか。ほかの状況でもそんな風に感じるのだろうか。客観的に観て、みんながそんな風に感じるのだろうか。自分が守ろうとしている、見ないようにしている弱い自分、都合の悪い自分とはどんな自分か。その先に、素朴に持っている希望・期待・願望である一次感情が見えてくる。" width="1600" height="1200">
             <span class="enlarge">＋ 拡大する</span>
           </button>
           <figcaption>講義編・スライド18</figcaption>
@@ -373,7 +399,27 @@ footer .back-to-list{margin:0 0 8px}
           </details>
         </div>
       </div>
-    </article>
+    <div class="supplements">
+<details class="supplement"><summary><span class="supplement-label">補足解説（動画未収録）</span><span>「味わい尽くす」とは、感じなかったことにしないこと</span></summary>
+<div class="supplement-body">
+<p class="supplement-note">第1期の講座の質疑応答で、講師がお答えした内容をもとに整えた解説です。この内容は動画には収録していません。</p>
+<p class="supplement-q">質問：感情と自分の中でしっかり向き合うというのは、自己啓発でよく言われる「感情を味わい尽くせ」と同じ意味でしょうか。</p>
+<p>感情を感じるというのは、マインドフルネスにもつながります。感情を感じなかったことにすると、自分がそこでしていることを、十分に味わい尽くせません。意識がほかのことに向いているからです。ですから、自己啓発やマインドフルネスでも、感情をしっかり受けとめましょうという話が出てきます。</p>
+<p>私は、これをロジカルシンキングにつなげて話しています。感情は、コーチングとロジカルシンキングの架け橋になると考えているので、感情をしっかり扱いましょうと伝えています。</p>
+<button class="collapse-end" type="button">閉じる<span class="sr-only">：補足解説「「味わい尽くす」とは、感じなかったことにしないこと」</span></button>
+</div></details>
+<details class="supplement"><summary><span class="supplement-label">補足解説（動画未収録）</span><span>感情を「パターン」にしない</span></summary>
+<div class="supplement-body">
+<p class="supplement-note">第1期の講座の質疑応答で、講師がお答えした内容をもとに整えた解説です。この内容は動画には収録していません。</p>
+<p class="supplement-q">質問：一次感情を考えてみると、自分は「悲しみ」が多いと気づきました。怒ることが多いのですが、その奥には、分かってもらえなかった、認められなかったという悲しさがあるようです。</p>
+<p>認められたかった、否定されて悲しかった、というのは、一次感情としていい見方だと思います。</p>
+<p>ただ、少し気になるのは、「私の場合はそういうことが多い」とパターンにしてしまうと、感情を味わうというより、自分にラベルを貼る感じになることです。「こういうとき、私は悲しんでいるんだな」となると、感情を味わうのではなく、感情を処理することになってしまいます。</p>
+<p>ですから、言葉に十分ならなくてもいいのです。実は、一次感情というところまで行き着かなくてもかまいません。自分の気持ちを、気持ちのままに感じてみる。うまく言葉にならなくても、それで十分です。</p>
+<p>これは、一次感情を考えたことを否定するものではありません。次の段階に進むためのアドバイスとして受け取ってください。感じるままに書くことを、さらに続けてみてください。</p>
+<button class="collapse-end" type="button">閉じる<span class="sr-only">：補足解説「感情を「パターン」にしない」</span></button>
+</div></details>
+</div><!-- /supplements -->
+</article>
 
 
 <article class="chapter" id="chapter-7">
@@ -386,7 +432,21 @@ footer .back-to-list{margin:0 0 8px}
           <p><strong>生きている限り、さまざまなことにポジティブ・ネガティブ両方の感情が動きます。感情が動くことは、行動の動機が発生しているということです。自分をマネジメントするとは、感情を抑えることではなく受け入れることです。二次感情の奥にある素朴な期待・希望・願望、つまり一次感情に気づくと、行動の質が変わります。</strong></p>
         </div>
       </div>
-    </article>
+    <div class="supplements">
+<details class="supplement"><summary><span class="supplement-label">補足解説（動画未収録）</span><span>相手の「パーソナルアジェンダ」にも目を向ける</span></summary>
+<div class="supplement-body">
+<p class="supplement-note">第1期の講座の質疑応答で、講師がお答えした内容をもとに整えた解説です。この内容は動画には収録していません。</p>
+<p class="supplement-q">質問：ロジックで説明しているのに、相手が同じ点を何度も確認してきて、話がかみ合わないことがあります。</p>
+<p>相手は、ビジネス上の要件だと思って話しているけれど、本当は本人の「不安だ」という気持ちがあり、安心できる保証がほしい、という感情の問題である可能性もあります。</p>
+<p>ただし、大切なのは、相手の心理を推測して決めつけることではありません。そうした事情があるかもしれないと考えて、相手を知るためのコミュニケーションを取ることです。</p>
+<p>ビジネスコミュニケーションには、要件、目的、背景といったロジックの部分、つまりビジネスアジェンダがあります。一方で、パーソナルアジェンダという部分も、無視できません。たとえば本人は出世したいと思っているけれど、この案件はすごく嫌な感じがして取り組みたくない、ということがあります。仕事なのだから、ビジネスパーソンとしては言うべきではないと思いますよね。本人も、うっすら認識していても、それが仕事に出ているとは思っていないことがあります。そうすると、話は食い違います。</p>
+<p>できることがあるとすれば、打ち合わせの場ではなく、相手のことを聞く時間をつくることです。不安の理由が、進め方そのものだけでなく、任せている相手と信頼関係が築けていないことにある場合もあります。</p>
+<p>打ち合わせではどうしても、資料に沿った説明、つまりビジネスアジェンダが中心になります。しかし、気持ちの問題は資料では解決できません。雑談をしたり、これまでどんな仕事をしてきて、何を大事にしている人なのかを聞いたりします。営業の方には、そうしたことを大事にしている方もいます。食事やゴルフに行くのも、商談だけでは話せないパーソナルアジェンダがあるからです。</p>
+<p>「それは気持ちの問題でしょう」と、仕事では脇に置きがちです。でも、気持ちは仕事にも出ます。相手の気持ちも大事にするし、自分の気持ちも大事にする。それが結果的に仕事の質を良くします。遠回りに見えることも必要です。</p>
+<button class="collapse-end" type="button">閉じる<span class="sr-only">：補足解説「相手の「パーソナルアジェンダ」にも目を向ける」</span></button>
+</div></details>
+</div><!-- /supplements -->
+</article>
 
 
 
@@ -423,14 +483,14 @@ footer .back-to-list{margin:0 0 8px}
         <div class="slide-stack">
           <figure>
             <button class="thumb" type="button" data-image="slides/work-feedback-slide-03.png" data-title="フィードバック編・スライド3　ワークの進め方" aria-label="フィードバック編・スライド3を拡大">
-              <img src="slides/work-feedback-slide-03.png" alt="フィードバック編・スライド3。ワークの進め方の6つのステップ。シチュエーションを書き出す。感情に名前を付ける。その感情を詳しく文章にする。自分の心に問いかける。一次感情を詳しく説明する。どんな行動をとりたかったかを書く。" width="1600" height="900">
+              <img src="slides/work-feedback-slide-03.png" alt="フィードバック編・スライド3。ワークの進め方の6つのステップ。シチュエーションを書き出す。感情に名前を付ける。その感情を詳しく文章にする。自分の心に問いかける。一次感情を詳しく説明する。どんな行動をとりたかったかを書く。" width="1600" height="1200">
               <span class="enlarge">＋ 拡大する</span>
             </button>
             <figcaption>フィードバック編・スライド3</figcaption>
           </figure>
           <figure>
             <button class="thumb" type="button" data-image="slides/work-feedback-slide-06.png" data-title="フィードバック編・スライド6　感情や気持ちを表す表現" aria-label="フィードバック編・スライド6を拡大">
-              <img src="slides/work-feedback-slide-06.png" alt="フィードバック編・スライド6。感情や気持ちを表す表現。安心、興奮、好奇心、驚き、幸福、誇り、リラックス、名誉、尊敬、親近感、親しみ、憧れ、期待、願望、意欲、欲望、希望、恐怖、勇気、優越感、快感、満足、感動、愛しさ、不安、無念、焦り、困惑、嫌悪、恥、緊張、軽蔑、イライラ、責任感、嫉妬、罪悪感、不満足、劣等感、虚しさ、恨み、怨み、諦め、苦しみ、悲しみ、絶望、切なさ、怒り。" width="1600" height="900">
+              <img src="slides/work-feedback-slide-06.png" alt="フィードバック編・スライド6。感情や気持ちを表す表現。安心、興奮、好奇心、驚き、幸福、誇り、リラックス、名誉、尊敬、親近感、親しみ、憧れ、期待、願望、意欲、欲望、希望、恐怖、勇気、優越感、快感、満足、感動、愛しさ、不安、無念、焦り、困惑、嫌悪、恥、緊張、軽蔑、イライラ、責任感、嫉妬、罪悪感、不満足、劣等感、虚しさ、恨み、怨み、諦め、苦しみ、悲しみ、絶望、切なさ、怒り。" width="1600" height="1200">
               <span class="enlarge">＋ 拡大する</span>
             </button>
             <figcaption>フィードバック編・スライド6　感情や気持ちを表す表現</figcaption>
@@ -471,7 +531,7 @@ footer .back-to-list{margin:0 0 8px}
       <div class="chapter-body has-slide">
         <figure>
           <button class="thumb" type="button" data-image="slides/work-feedback-slide-04.png" data-title="フィードバック編・スライド4　気持ちについて書き出すときのコツ" aria-label="フィードバック編・スライド4を拡大">
-            <img src="slides/work-feedback-slide-04.png" alt="フィードバック編・スライド4。気持ちについて書き出すときのコツ。気持ちを中心に振り返る。人には話せないような強い表現でも書き出す。擬音語、擬態語もウェルカム。身体感覚の表現もウェルカム。心象風景を何かに例えるのもウェルカム。" width="1600" height="900">
+            <img src="slides/work-feedback-slide-04.png" alt="フィードバック編・スライド4。気持ちについて書き出すときのコツ。気持ちを中心に振り返る。人には話せないような強い表現でも書き出す。擬音語、擬態語もウェルカム。身体感覚の表現もウェルカム。心象風景を何かに例えるのもウェルカム。" width="1600" height="1200">
             <span class="enlarge">＋ 拡大する</span>
           </button>
           <figcaption>フィードバック編・スライド4</figcaption>
@@ -487,7 +547,20 @@ footer .back-to-list{margin:0 0 8px}
           </ul>
         </div>
       </div>
-    </article>
+    <div class="supplements">
+<details class="supplement"><summary><span class="supplement-label">補足解説（動画未収録）</span><span>日記は、そのとき書ける範囲でよい</span></summary>
+<div class="supplement-body">
+<p class="supplement-note">第1期の講座の質疑応答で、講師がお答えした内容をもとに整えた解説です。この内容は動画には収録していません。</p>
+<p class="supplement-q">質問：一次感情や二次感情に気づくために日記を書いています。人から注意されたり怒られたりした日は、感情が大きく動くのでたくさん書けます。でも普段の日は、出来事を書いて「そうなんだ」で終わってしまいます。このままでよいのでしょうか。</p>
+<p>そのときに書ける範囲でいい、というのが答えです。</p>
+<p>感情の振れ幅が大きい出来事のほうが、書きやすいのです。振れ幅が小さいものは、どういう気持ちなのかを自覚しにくいので、書きにくいと思います。訓練を積み、学びが進むと、つまり自己受容が進むと、小さい振れ幅でも書けるようになります。今は、大きいものが書けていれば十分です。</p>
+<p>これは私も最近実感したことなのですが、大きな事件ばかりではなくても、小さいことで心はたくさん動きます。誰かと目が合ってうれしかった、というくらいのことでも動きます。</p>
+<p>たとえば、やる気が起きなくてベッドでゴロゴロしているときも、感情はとても動いています。私は、そういうときのほうが日記をたくさん書けたりします。そのまま書けば「だるいと言ってゴロゴロした」で終わりです。でも、そのとき頭の中には思考が流れているはずです。「あの人にああいう言われ方をしたのが、すごく嫌だった」というようなことです。それをぽつぽつ書いていると、「何が嫌だったんだろう」と、また書くことになります。取るに足りないと思って流していることも、書けるようになっていきます。</p>
+<p>私も、ここに来るまでに10年かかっています。</p>
+<button class="collapse-end" type="button">閉じる<span class="sr-only">：補足解説「日記は、そのとき書ける範囲でよい」</span></button>
+</div></details>
+</div><!-- /supplements -->
+</article>
 
     <article class="chapter" id="chapter-11">
       <div class="chapter-head">
@@ -497,7 +570,7 @@ footer .back-to-list{margin:0 0 8px}
       <div class="chapter-body has-slide">
         <figure>
           <button class="thumb" type="button" data-image="slides/work-feedback-slide-05.png" data-title="フィードバック編・スライド5　一次感情を探すときのコツ" aria-label="フィードバック編・スライド5を拡大">
-            <img src="slides/work-feedback-slide-05.png" alt="フィードバック編・スライド5。一次感情を探すときのコツ。素直な、子どものような、弱くて情けない自分から、ポロッと漏れる本音。「〇〇したかっただけなのに」「〇〇しないでほしかっただけなのに」「〇〇してあげたかったのに」「〇〇してほしかっただけなのに」。その前のステップで、どれだけ自分に正直に、善悪の判断なしに、気持ちを再体験し、吐き出せているかが大事。③では名付けた感情について詳しく文章として書き出す。" width="1600" height="900">
+            <img src="slides/work-feedback-slide-05.png" alt="フィードバック編・スライド5。一次感情を探すときのコツ。素直な、子どものような、弱くて情けない自分から、ポロッと漏れる本音。「〇〇したかっただけなのに」「〇〇しないでほしかっただけなのに」「〇〇してあげたかったのに」「〇〇してほしかっただけなのに」。その前のステップで、どれだけ自分に正直に、善悪の判断なしに、気持ちを再体験し、吐き出せているかが大事。③では名付けた感情について詳しく文章として書き出す。" width="1600" height="1200">
             <span class="enlarge">＋ 拡大する</span>
           </button>
           <figcaption>フィードバック編・スライド5</figcaption>
@@ -515,7 +588,18 @@ footer .back-to-list{margin:0 0 8px}
           <p><strong>一次感情に行き着く前に、その前のステップで、どれだけ自分に正直に、善悪の判断なしに、気持ちを再体験し、吐き出せているかが大事です。</strong> 気持ちを書くところに時間をかけると、一次感情にたどり着きやすくなります。</p>
         </div>
       </div>
-    </article>
+    <div class="supplements">
+<details class="supplement"><summary><span class="supplement-label">補足解説（動画未収録）</span><span>一次感情にたどり着いたのに、また同じ反応になるとき</span></summary>
+<div class="supplement-body">
+<p class="supplement-note">第1期の講座の質疑応答で、講師がお答えした内容をもとに整えた解説です。この内容は動画には収録していません。</p>
+<p class="supplement-q">質問：一次感情にたどり着いたと思っても、それをかなえようとして、またムキになってしまいます。別のやり方が思いつきません。これは、一次感情ではなく、味わい尽くせていない状態なのでしょうか。</p>
+<p>一次感情ではないのかもしれないですね。</p>
+<p>感情は一つではないと思います。怒りだけではなく、怒りと惨めさと悔しさなどが、ないまぜになっています。自覚しやすいものから、自覚しにくいものまであります。濃い薄いがあったり、どちらが先に来るかという違いもあります。淡いものや自覚しにくいものは、なかなか言葉になりにくく、残っていることがあります。</p>
+<p>ですから、味わい尽くせていないというより、まだ別の感情の層がある、ということがあるかもしれません。</p>
+<button class="collapse-end" type="button">閉じる<span class="sr-only">：補足解説「一次感情にたどり着いたのに、また同じ反応になるとき」</span></button>
+</div></details>
+</div><!-- /supplements -->
+</article>
 
 
   </section>

@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>第3回 自分の軸｜オンデマンド学習ページ</title>
+<link rel="stylesheet" href="../js/gate.css">
+<script src="../js/gate.js"></script>
+<script src="../js/media-config.js"></script>
+<style>
+:root{font-family:'Yu Gothic','Hiragino Kaku Gothic ProN',Meiryo,sans-serif;color:#3d3128;background:#f6efe7;--ink:#3d3128;--accent:#9b5433;--soft:#fcf5ec;--line:#dfcdbd;--muted:#786a5d;--paper:#fffdf9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;line-height:1.85}
+a{color:#864e31}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid #557a85;outline-offset:3px}
+.skip{position:fixed;top:-80px;left:8px;background:#fff;padding:10px 14px;z-index:20}
+.skip:focus{top:8px}
+header.top{background:#fcf5ed;border-top:7px solid #cc8c65;border-bottom:1px solid var(--line)}
+.top-inner,main{width:min(100% - 32px,1040px);margin:auto}
+.top-inner{padding:22px 0 20px}
+.eyebrow{margin:0 0 4px;color:var(--accent);font-weight:700;font-size:14px}
+.nowrap{white-space:nowrap}
+h1{font-family:'Yu Mincho','Hiragino Mincho ProN',serif;font-size:clamp(26px,4.4vw,40px);line-height:1.35;margin:0;letter-spacing:.03em}
+.course{margin:6px 0 0;color:var(--muted);font-size:14px}
+main{padding-bottom:56px}
+.review-note{margin:16px 0 0;font-size:13px;color:var(--muted)}
+.player-wrap{margin-top:18px;background:#1d1713;border-radius:8px;overflow:hidden;box-shadow:0 10px 28px #4d2e1426}
+video[hidden]{display:none}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.video-status{margin:8px 2px 0;min-height:1.5em;font-size:14px;color:var(--muted)}
+section{margin-top:36px}
+h2{font-size:clamp(21px,3vw,26px);line-height:1.45;margin:0 0 14px;padding-bottom:8px;border-bottom:3px solid #cc8c65}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:20px 22px}
+.chapter-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chapter-list button{width:100%;display:grid;grid-template-columns:2.2em 5.4em minmax(0,1fr);align-items:center;gap:8px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;line-height:1.5}
+.chapter-list button:hover{background:#f5e6d7;border-color:#c9a98f}
+.chapter-list button[aria-current="true"]{background:#f4e1d0;border-color:#a65f3b}
+.ch-no{font-weight:700;color:var(--accent)}
+.ch-time{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+.hint{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.chapter{background:var(--paper);border:1px solid var(--line);border-top:8px solid #9d5b3b;border-radius:6px;padding:22px 26px 24px;margin:0 0 22px;scroll-margin-top:16px}
+.chapter-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 18px;margin-bottom:12px}
+.chapter h3{font-size:21px;line-height:1.5;margin:0}
+.seek{border:1px solid #a96844;background:#fff8ef;border-radius:5px;padding:4px 12px;font-size:14px;font-weight:700;color:#864e31;font-variant-numeric:tabular-nums}
+.seek:hover{background:#f4e1d0}
+.chapter-body{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.chapter-body.has-slide{grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:start}
+.slide-stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+.summary p{margin:0 0 14px}
+.summary p:last-child{margin-bottom:0}
+.summary strong{color:#5a3422}
+.summary h4{font-size:17px;margin:20px 0 8px}
+.summary ol,.summary ul{margin:0 0 14px;padding-left:1.4em}
+.summary li{margin:0 0 6px}
+.summary li ul{margin:4px 0 0}
+.summary details{margin:4px 0 14px}
+.summary details > summary{cursor:pointer;display:inline-block;font-size:15px;font-weight:700;color:var(--accent);padding:4px 0 6px;list-style:none;border-bottom:1px solid #d7b293;line-height:1.6}
+.summary details > summary::-webkit-details-marker{display:none}
+.summary details > summary .expand-label::after{content:' ＋';padding-left:4px}
+.summary details > summary .collapse-label{display:none}
+.summary details > summary .collapse-label::after{content:' −';padding-left:4px}
+.summary details[open] > summary .expand-label{display:none}
+.summary details[open] > summary .collapse-label{display:inline}
+.expanded-copy{margin-top:14px;border-left:3px solid #ead8c8;padding-left:14px}
+.collapse-end{margin-top:4px;border:0;background:none;padding:4px 0;font-size:15px;font-weight:700;color:var(--accent);border-bottom:1px solid #d7b293}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+figure{margin:0}
+.thumb{display:block;width:100%;padding:0;border:1px solid #e5d8ca;border-radius:5px;background:#fff;overflow:hidden;position:relative;line-height:0}
+.thumb img{display:block;width:100%;height:auto}
+.enlarge{position:absolute;right:6px;bottom:6px;background:#70543dea;color:#fff;font-size:12px;padding:3px 7px;border-radius:3px;line-height:1.5}
+figcaption{font-size:12px;color:#9a836d;margin-top:6px;line-height:1.5}
+.guide{margin-top:18px;background:#f8efe4;border-left:5px solid #b97852;border-radius:4px;padding:12px 16px}
+.guide h4{margin:0 0 6px;font-size:15px;color:#7e462c}
+.guide p,.guide ul{margin:0}
+.guide ul{padding-left:1.3em}
+.flow{margin:0;padding-left:1.5em}
+.flow li{margin:0 0 8px}
+.work-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.work-links a{display:inline-block;background:#fff8ef;border:1px solid #a96844;border-radius:5px;padding:6px 12px;text-decoration:none;font-weight:700;font-size:14px}
+.sentence{background:#fff8ef;border:1px solid var(--line);border-radius:5px;padding:8px 12px;margin:6px 0 12px}
+.sentence-label{font-weight:700}
+.log-note{margin:16px 0 0}
+dialog{width:min(1200px,96vw);max-height:94vh;border:0;border-radius:8px;padding:0;background:#fffaf3;color:var(--ink);box-shadow:0 20px 100px #0005;overflow:auto}
+dialog[open]{display:flex;flex-direction:column}
+.dialog-bar{flex-shrink:0}
+dialog::backdrop{background:#2c2319d9}
+.dialog-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px}
+.dialog-bar p{margin:0;font-weight:700;line-height:1.5}
+.close{border:1px solid #d9c3ae;border-radius:4px;padding:6px 12px;background:#fff;white-space:nowrap}
+.image-scroll{overflow:auto;padding:0 12px 12px}
+.image-scroll img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(94vh - 130px);margin:0 auto}
+.dialog-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.dialog-actions a{font-size:14px;white-space:nowrap}
+footer{width:min(100% - 32px,1040px);margin:auto;border-top:1px solid var(--line);padding:18px 0 28px;color:var(--muted);font-size:13px}
+.back-to-list{margin:14px 0 0}
+.back-to-list a{display:inline-block;font-weight:700;font-size:15px}
+footer .back-to-list{margin:0 0 8px}
+.lesson-nav{margin:34px 0 8px;display:grid;gap:14px}
+.lesson-nav .panel{display:grid;gap:8px}
+.lesson-nav h2{font-size:20px;margin:0}
+.next-link{display:inline-block;justify-self:start;background:#9b5e3b;color:#fff;border-radius:5px;padding:8px 16px;text-decoration:none;font-weight:700}
+.next-link:hover{background:#7f462c}
+.next-preparing{display:inline-block;justify-self:start;font-weight:700;color:#6d5b4c;background:#efe4d8;border:1px solid #dcc9b6;border-radius:999px;padding:4px 14px}
+.lesson-nav .booking-link{display:inline-block;justify-self:start;background:#fff;color:#864e31;border:2px solid #9b5e3b;border-radius:5px;padding:6px 14px;text-decoration:none;font-weight:700}
+@media(max-width:760px){
+ h1{font-size:25px}
+ .dialog-bar{flex-wrap:wrap;padding:10px 12px}
+ .dialog-bar p{flex:1 1 100%}
+ .dialog-actions{width:100%;justify-content:space-between}
+ .top-inner,main,footer{width:min(100% - 24px,1040px)}
+ .chapter-list{grid-template-columns:1fr}
+ .chapter-list button{grid-template-columns:2em 4.8em minmax(0,1fr);padding:9px 10px}
+ .chapter{padding:18px 16px 20px}
+ .chapter-body.has-slide{grid-template-columns:minmax(0,1fr)}
+ figure{max-width:420px}
+ .panel{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* supplement */
+.supplements{margin:20px 0 0;display:grid;gap:10px}
+.supplement{border:1px dashed #c09a78;border-radius:6px;background:var(--soft)}
+.supplement > summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;position:relative;padding:12px 40px 12px 14px;list-style:none;font-weight:700;line-height:1.6}
+.supplement > summary::-webkit-details-marker{display:none}
+.supplement > summary::after{content:'＋';position:absolute;right:14px;top:12px;color:var(--accent)}
+.supplement[open] > summary::after{content:'−'}
+.supplement-label{font-size:13px;color:#fff;background:#8a5a3c;border-radius:999px;padding:1px 10px;white-space:nowrap}
+.supplement-body{padding:0 16px 16px}
+.supplement-body p{margin:0 0 14px}
+.supplement-body .supplement-note{font-size:14px;color:#6d5b4c}
+.supplement-body .supplement-q{background:#fff;border-left:4px solid #b98764;padding:8px 12px;font-weight:700}
+/* /supplement */
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+  <div class="top-inner">
+    <p class="eyebrow">第3回</p>
+    <h1>自分の軸</h1>
+    <p class="course">人を動かす立場になった人のための やわらかロジカルシンキング</p>
+    <p class="back-to-list"><a href="../learn/index.html">← 学習ページの一覧へ戻る</a></p>
+  </div>
+</header>
+
+<main id="main">
+  <section aria-label="講義動画" id="video-section">
+    <div class="player-wrap">
+      <video id="lecture-video" data-media-key="lesson03" controls preload="metadata" playsinline>
+        <source data-file="../media/lesson03.mp4" type="video/mp4">
+        お使いのブラウザでは動画を再生できません。
+      </video>
+    </div>
+    <p class="video-status" id="video-status" aria-live="polite"></p>
+  </section>
+
+  <section id="chapters" aria-labelledby="chapters-title">
+    <h2 id="chapters-title">チャプター</h2>
+    <div class="panel">
+      <ol class="chapter-list">
+<li><button type="button" data-time="0" data-chapter="1"><span class="ch-no">1</span><span class="ch-time">00:00:00</span><span>第1回・第2回の復習</span></button></li>
+<li><button type="button" data-time="668.95" data-chapter="2"><span class="ch-no">2</span><span class="ch-time">00:11:08</span><span>なぜ自分の軸は見えにくいのか</span></button></li>
+<li><button type="button" data-time="923.25" data-chapter="3"><span class="ch-no">3</span><span class="ch-time">00:15:23</span><span>「わがまま」とは何か</span></button></li>
+<li><button type="button" data-time="1137.35" data-chapter="4"><span class="ch-no">4</span><span class="ch-time">00:18:57</span><span>なぜ「わがまま」はいけないとされるのか</span></button></li>
+<li><button type="button" data-time="1425.75" data-chapter="5"><span class="ch-no">5</span><span class="ch-time">00:23:45</span><span>わがままになれないと、自分の軸が見えなくなる</span></button></li>
+<li><button type="button" data-time="1781.55" data-chapter="6"><span class="ch-no">6</span><span class="ch-time">00:29:41</span><span>自分を大切にするとは</span></button></li>
+<li><button type="button" data-time="2076.95" data-chapter="7"><span class="ch-no">7</span><span class="ch-time">00:34:36</span><span>個性を活かした先に、強み・ビジョンがある</span></button></li>
+<li><button type="button" data-time="2507.75" data-chapter="8"><span class="ch-no">8</span><span class="ch-time">00:41:47</span><span>まとめ</span></button></li>
+<li><button type="button" data-time="2592.3" data-chapter="9"><span class="ch-no">9</span><span class="ch-time">00:43:12</span><span>ワーク1：活動と経験を書き出す</span></button></li>
+<li><button type="button" data-time="2748.95" data-chapter="10"><span class="ch-no">10</span><span class="ch-time">00:45:48</span><span>ワーク2：共通することを一言にする</span></button></li>
+</ol>
+      <p class="hint">チャプターを選ぶと、動画がそのチャプターの開始位置へ移動します。</p>
+    </div>
+  </section>
+
+  <section id="summaries" aria-labelledby="summaries-title">
+    <h2 id="summaries-title">チャプターごとの講義の要約</h2>
+    <p class="hint" style="margin:-4px 0 16px">講義の要約は、講師の発言をもとに編集したものです。</p>
+
+<article class="chapter" id="chapter-1">
+<div class="chapter-head"><h3>チャプター1　第1回・第2回の復習</h3><button class="seek" type="button" data-time="0" data-chapter="1">▶ 00:00:00 から見る</button></div>
+<div class="chapter-body">
+<div class="summary">
+<p><strong>私たちは一人ひとり違うフィルター（個性）を持っています。第3回では、その自分らしさを手がかりに「自分の軸」を考えます。</strong></p>
+<details class="read-more"><summary><span class="expand-label">続きを読む</span><span class="collapse-label">閉じる</span><span class="sr-only">：チャプター1の詳しい説明</span></summary><div class="expanded-copy"><p>同じ出来事でも、感じ方は人によって違います。これは良い悪いではなく、個性の違いです。外からの刺激や自分の行動は見て確認できますが、感情を生み出す自分特有の感じ方・考え方は、自分の中だけの感覚です。だから、自覚しやすい行動や感情を言葉にすることを手がかりにします。第2回では、感情を受け入れ、二次感情の奥にある素朴な期待・希望・願望（一次感情）を言葉にすることを扱いました。生成AIは、仕事の中で感じたことや判断したことから、大事にしていることや強みを言葉にする助けになります。</p><button class="collapse-end" type="button">閉じる<span class="sr-only">：チャプター1の詳しい説明</span></button></div></details>
+</div>
+</div>
+</article>
+
+<article class="chapter" id="chapter-2">
+<div class="chapter-head"><h3>チャプター2　なぜ自分の軸は見えにくいのか</h3><button class="seek" type="button" data-time="668.95" data-chapter="2">▶ 00:11:08 から見る</button></div>
+<div class="chapter-body has-slide">
+<div class="slide-stack">
+<figure><button class="thumb" type="button" data-image="slides/lecture-slide-07.png" data-title="講義編・スライド7" aria-label="講義編・スライド7を拡大"><img src="slides/lecture-slide-07.png" alt="講義編・スライド7。本来の「自分の軸」とは。自分らしさ・個性と、組織のビジョン・方針が重なるところが自分の軸。" width="1600" height="1200"><span class="enlarge">＋ 拡大する</span></button><figcaption>講義編・スライド7</figcaption></figure>
+</div>
+<div class="summary">
+<p><strong>ふだん頼りにしている判断軸は、義務・役割・責任や会社の方針など、外から与えられるものが中心です。自分の軸は、それだけでは見えてきません。</strong></p>
+<details class="read-more"><summary><span class="expand-label">続きを読む</span><span class="collapse-label">閉じる</span><span class="sr-only">：チャプター2の詳しい説明</span></summary><div class="expanded-copy"><p>経営理念やビジョン、事業戦略、組織の方針は文書になり、上司との面談でも言葉にされます。一方、自分らしい感じ方や考え方は自分の中だけにあるので、あえて言葉にする機会がほとんどありません。自分の軸は、自分らしさと、組織のビジョン・方針が重なるところにあります。</p><button class="collapse-end" type="button">閉じる<span class="sr-only">：チャプター2の詳しい説明</span></button></div></details>
+</div>
+</div>
+</article>
+
+<article class="chapter" id="chapter-3">
+<div class="chapter-head"><h3>チャプター3　「わがまま」とは何か</h3><button class="seek" type="button" data-time="923.25" data-chapter="3">▶ 00:15:23 から見る</button></div>
+<div class="chapter-body has-slide">
+<div class="slide-stack">
+<figure><button class="thumb" type="button" data-image="slides/lecture-slide-08.png" data-title="講義編・スライド8" aria-label="講義編・スライド8を拡大"><img src="slides/lecture-slide-08.png" alt="講義編・スライド8。わがままとは、あるがままの私、私らしさ・個性、主体性・リーダーシップ。不満や不安などの感情と、期待・希望・願望が含まれる。" width="1600" height="1200"><span class="enlarge">＋ 拡大する</span></button><figcaption>講義編・スライド8</figcaption></figure>
+</div>
+<div class="summary">
+<p><strong>ここでいう「わがまま」は「我のまま」、あるがままの私です。「したい」「したくない」「こうありたい」は、個性であり、主体性やリーダーシップのもとです。</strong></p>
+<details class="read-more"><summary><span class="expand-label">続きを読む</span><span class="collapse-label">閉じる</span><span class="sr-only">：チャプター3の詳しい説明</span></summary><div class="expanded-copy"><p>わがままの印象が悪いのは、素朴な期待・希望・願望に、不満や不安が乗ったままぶつけられるからです。スーパーで「これ買って！」と騒ぐ子どもを考えてみてください。騒ぎ方は困りますが、欲しいという気持ち自体はおかしくありません。気持ちと、その表し方を分けて見ます。</p><button class="collapse-end" type="button">閉じる<span class="sr-only">：チャプター3の詳しい説明</span></button></div></details>
+</div>
+</div>
+</article>
+
+<article class="chapter" id="chapter-4">
+<div class="chapter-head"><h3>チャプター4　なぜ「わがまま」はいけないとされるのか</h3><button class="seek" type="button" data-time="1137.35" data-chapter="4">▶ 00:18:57 から見る</button></div>
+<div class="chapter-body has-slide">
+<div class="slide-stack">
+<figure><button class="thumb" type="button" data-image="slides/lecture-slide-10.png" data-title="講義編・スライド10" aria-label="講義編・スライド10を拡大"><img src="slides/lecture-slide-10.png" alt="講義編・スライド10。自分らしさを抑えて義務・役割・責任に従うことが当たり前になると、自己正当化と価値観の押し付けにつながる。" width="1600" height="1200"><span class="enlarge">＋ 拡大する</span></button><figcaption>講義編・スライド10</figcaption></figure>
+</div>
+<div class="summary">
+<p><strong>社会や組織に必要なことと、自分らしさは、どちらも大事です。ところが外から求められることを優先し続けると、自分らしさが何だったのか分からなくなります。</strong></p>
+<details class="read-more"><summary><span class="expand-label">続きを読む</span><span class="collapse-label">閉じる</span><span class="sr-only">：チャプター4の詳しい説明</span></summary><div class="expanded-copy"><p>経験を積むほど、義務・役割・責任や常識に沿うことが当たり前になります。自分らしさを抑えていることに気づかないままだと、「自分は我慢しているのだから、周りもそうすべきだ」と自己正当化し、価値観を押し付けやすくなります。</p><button class="collapse-end" type="button">閉じる<span class="sr-only">：チャプター4の詳しい説明</span></button></div></details>
+</div>
+</div>
+</article>
+
+<article class="chapter" id="chapter-5">
+<div class="chapter-head"><h3>チャプター5　わがままになれないと、自分の軸が見えなくなる</h3><button class="seek" type="button" data-time="1425.75" data-chapter="5">▶ 00:23:45 から見る</button></div>
+<div class="chapter-body has-slide">
+<div class="slide-stack">
+<figure><button class="thumb" type="button" data-image="slides/lecture-slide-12.png" data-title="講義編・スライド12" aria-label="講義編・スライド12を拡大"><img src="slides/lecture-slide-12.png" alt="講義編・スライド12。講師の事例。受け入れてほしい思いを我慢して頑張り、信頼関係が築けず絶望し、自分の軸が迷子になる。" width="1600" height="1200"><span class="enlarge">＋ 拡大する</span></button><figcaption>講義編・スライド12</figcaption></figure>
+</div>
+<div class="summary">
+<p><strong>自分の気持ちに蓋をして「こうでなければならない」と頑張り続けると、周りを責め、自分も追い詰め、自分の軸が迷子になります。</strong></p>
+<details class="read-more"><summary><span class="expand-label">続きを読む</span><span class="collapse-label">閉じる</span><span class="sr-only">：チャプター5の詳しい説明</span></summary><div class="expanded-copy"><p>講師自身のコンサルタント時代の経験です。優秀だと認められなければと頑張る一方で、「私だから受け入れてほしい」という気持ちには気づいていませんでした。資料作成が得意に見えない人の昇進に怒りを感じ、ロジカルに説明してもクライアントと信頼関係が築けないと、どうすればよいか分からなくなりました。講師は、その後うつ病になり、会社をクビになったと話しています。程度の差はあっても、誰にでも起こりうることです。</p><button class="collapse-end" type="button">閉じる<span class="sr-only">：チャプター5の詳しい説明</span></button></div></details>
+</div>
+</div>
+</article>
+
+<article class="chapter" id="chapter-6">
+<div class="chapter-head"><h3>チャプター6　自分を大切にするとは</h3><button class="seek" type="button" data-time="1781.55" data-chapter="6">▶ 00:29:41 から見る</button></div>
+<div class="chapter-body has-slide">
+<div class="slide-stack">
+<figure><button class="thumb" type="button" data-image="slides/lecture-slide-14.png" data-title="講義編・スライド14" aria-label="講義編・スライド14を拡大"><img src="slides/lecture-slide-14.png" alt="講義編・スライド14。社会の構成員として必要なことと自分らしさは、どちらも大事。自分を大切にするとは、わがままを大切にすること。" width="1600" height="1200"><span class="enlarge">＋ 拡大する</span></button><figcaption>講義編・スライド14</figcaption></figure>
+</div>
+<div class="summary">
+<p><strong>自分を大切にするとは、わがままも大切にすることです。ただし、人に迷惑をかけてよいという意味ではありません。両方を大事にします。</strong></p>
+<details class="read-more"><summary><span class="expand-label">続きを読む</span><span class="collapse-label">閉じる</span><span class="sr-only">：チャプター6の詳しい説明</span></summary><div class="expanded-copy"><p>ポジティブな感情もネガティブな感情も、自分の中に起こるものとして受け取れるようになると、自分らしく感じることが嫌ではなくなります。「やってみたい」も「これは関心がない」も、分かるようになります。</p><button class="collapse-end" type="button">閉じる<span class="sr-only">：チャプター6の詳しい説明</span></button></div></details>
+</div>
+</div>
+<div class="supplements">
+<details class="supplement"><summary><span class="supplement-label">補足解説（動画未収録）</span><span>「わがまま」と「我を通す」の違い、ハラスメントとの関係</span></summary>
+<div class="supplement-body">
+<p class="supplement-note">第1期の講座の質疑応答で、講師がお答えした内容をもとに整えた解説です。この内容は動画には収録していません。</p>
+<p class="supplement-q">質問：自分の「わがまま」を出すのは、難しいと感じます。場合によっては、我を通すことになりそうです。ハラスメントが問題になる今、どうバランスを取ればよいのでしょうか。</p>
+<p>まず、「わがまま」と「我を通す」ことは、別のものだと思います。</p>
+<p>講義で挙げた、スーパーで地団駄を踏む子どもを考えてみます。地団駄を踏んで買ってもらえたら、その子は「地団駄を踏めば買ってもらえる」と学習します。それは違いますよね。親は、うるさくされたくないので、その行為を認めることになります。本当は、恥ずかしい、周りの人に迷惑で申し訳ない、という不快な気持ちがあるはずです。それを抑えて受け入れるというのは、とても一方的です。</p>
+<p>ですから、わがままを押し通すのは、少し違います。ただ、その子が「これが欲しい」と思う気持ちは、わがままとして、あってもいい。そこが違うところです。</p>
+<p>ハラスメントは、我を通す、わがままを通すというよりも、自分の感じ方に無自覚すぎて、「相手も当然そう感じているはずだ」と考えている状態のほうが近いかもしれません。今日の資料にはありませんが、「自分がこう感じているから、相手もそう感じているはずだ」と、相手の感じ方を塗りつぶしてしまっているような状態です。</p>
+<p>自分には自分なりの感じ方があり、それが大事だと思えるようになると、相手にも相手なりのものがあるのかもしれない、と思えるようになります。すると、「これが当たり前だよね」と口にするのではなく、相手はどう思っているのかを聞いてみようと、相手に興味が向くようになります。コミュニケーションが増え、信頼関係が築かれていくと、同じ言葉でも受け取られ方が変わることがあります。相手の感じ方を知ることで、コミュニケーションそのものも変わっていきます。ただし、これは、信頼関係があればハラスメントが許されるという意味ではありません。</p>
+<p>我を通すこととハラスメントは、少し性質が違います。いずれにしても、自分だけを押し付けるのではなく、自分も相手も大事にするということです。</p>
+<p>この話は、次回の「自他の尊重」につながります。第4回「他者の尊重と自分軸のバランス」で詳しく扱います。今回は、自分に焦点を当てて「わがまま」の話をしました。</p>
+<button class="collapse-end" type="button">閉じる<span class="sr-only">：補足解説「「わがまま」と「我を通す」の違い、ハラスメントとの関係」</span></button>
+</div></details>
+</div><!-- /supplements -->
+</article>
+
+<article class="chapter" id="chapter-7">
+<div class="chapter-head"><h3>チャプター7　個性を活かした先に、強み・ビジョンがある</h3><button class="seek" type="button" data-time="2076.95" data-chapter="7">▶ 00:34:36 から見る</button></div>
+<div class="chapter-body has-slide">
+<div class="slide-stack">
+<figure><button class="thumb" type="button" data-image="slides/lecture-slide-15.png" data-title="講義編・スライド15" aria-label="講義編・スライド15を拡大"><img src="slides/lecture-slide-15.png" alt="講義編・スライド15。やりたい・夢中になる、たくさん行動する、得意になる（主観）、強みになる（客観的な評価）という流れ。" width="1600" height="1200"><span class="enlarge">＋ 拡大する</span></button><figcaption>講義編・スライド15</figcaption></figure>
+<figure><button class="thumb" type="button" data-image="slides/lecture-slide-16.png" data-title="講義編・スライド16" aria-label="講義編・スライド16を拡大"><img src="slides/lecture-slide-16.png" alt="講義編・スライド16。行動の量と影響の大きさに応じて、個性が強み、ビジョン、志へつながる図。" width="1600" height="1200"><span class="enlarge">＋ 拡大する</span></button><figcaption>講義編・スライド16</figcaption></figure>
+</div>
+<div class="summary">
+<p><strong>最初から特別なものを持っている必要はありません。今ある「やりたい」を大事にして行動を重ねると、得意になり、強みやビジョンにつながることがあります。</strong></p>
+<details class="read-more"><summary><span class="expand-label">続きを読む</span><span class="collapse-label">閉じる</span><span class="sr-only">：チャプター7の詳しい説明</span></summary><div class="expanded-copy"><p>得意は主観で、強みは周りから認められた状態です。講師は、長距離走が嫌いだと思っていましたが、歩いてもよいと考えたら楽しくなり、続けるうちに自分なりに得意になりました。行動を重ね、時間をかけて認める人が増えると、「これをやりたい」はチームや組織のビジョンにもなります。</p><button class="collapse-end" type="button">閉じる<span class="sr-only">：チャプター7の詳しい説明</span></button></div></details>
+</div>
+</div>
+</article>
+
+<article class="chapter" id="chapter-8">
+<div class="chapter-head"><h3>チャプター8　まとめ</h3><button class="seek" type="button" data-time="2507.75" data-chapter="8">▶ 00:41:47 から見る</button></div>
+<div class="chapter-body has-slide">
+<div class="slide-stack">
+<figure><button class="thumb" type="button" data-image="slides/lecture-slide-17.png" data-title="講義編・スライド17" aria-label="講義編・スライド17を拡大"><img src="slides/lecture-slide-17.png" alt="講義編・スライド17。わがままに気づくと、組織のビジョン・方針と重なる自分の軸が見えやすくなる。" width="1600" height="1200"><span class="enlarge">＋ 拡大する</span></button><figcaption>講義編・スライド17</figcaption></figure>
+</div>
+<div class="summary">
+<ul>
+<li>自分の軸は、会社や組織から与えられる方針だけでは見えてこない</li>
+<li>自分らしい感じ方・考え方、やりたい／これは嫌だという感覚の中に、「わがまま」がある</li>
+<li>ここでいう「わがまま」は、あるがままの私、私らしさ、個性であり、主体性・リーダーシップの源泉である</li>
+<li>わがままを抑えすぎると、義務・役割・責任だけで動くようになり、自分の軸が見えにくくなる</li>
+<li>個性を活かして行動を重ねることで、やがて強みやビジョンにつながっていく</li>
+</ul>
+</div>
+</div>
+</article>
+
+<article class="chapter" id="chapter-9">
+<div class="chapter-head"><h3>チャプター9　ワーク1：活動と経験を書き出す</h3><button class="seek" type="button" data-time="2592.3" data-chapter="9">▶ 00:43:12 から見る</button></div>
+<div class="chapter-body has-slide">
+<div class="slide-stack">
+<figure><button class="thumb" type="button" data-image="slides/feedback-slide-03.png" data-title="フィードバック編・スライド3" aria-label="フィードバック編・スライド3を拡大"><img src="slides/feedback-slide-03.png" alt="フィードバック編・スライド3。ワークシート。横軸は仕事とプライベート、縦軸は組織で仲間とと、一人で家族と。" width="1600" height="1200"><span class="enlarge">＋ 拡大する</span></button><figcaption>フィードバック編・スライド3</figcaption></figure>
+<figure><button class="thumb" type="button" data-image="slides/feedback-slide-04.png" data-title="フィードバック編・スライド4" aria-label="フィードバック編・スライド4を拡大"><img src="slides/feedback-slide-04.png" alt="フィードバック編・スライド4。講師のワークシートの記入例。セミナー、資料作成、執筆、PTA活動、読書、子どもと遊ぶなどを4つの領域に書き出している。" width="1600" height="1200"><span class="enlarge">＋ 拡大する</span></button><figcaption>フィードバック編・スライド4</figcaption></figure>
+</div>
+<div class="summary">
+<p><strong>目的：自分にとっての力の出し方を見つける手がかりを集めます。</strong></p>
+<ol>
+<li>紙に丸を描き、横軸を「仕事／プライベート」、縦軸を「組織で、仲間と／一人で、家族と」にします。</li>
+<li>仕事の内容、ふだんしていること、これまでに経験したことを書き出します。仕事とプライベートの両方を混ぜてください。</li>
+</ol>
+<p>コツ：できるだけ細かく書きます。「営業」とまとめず、人と会っているとき、資料を作っているときのように分けます。事務の仕事も、新しい仕組みを作るとき、トラブルに対処するとき、定型業務を効率化するときのように分けます。</p>
+</div>
+</div>
+</article>
+
+<article class="chapter" id="chapter-10">
+<div class="chapter-head"><h3>チャプター10　ワーク2：共通することを一言にする</h3><button class="seek" type="button" data-time="2748.95" data-chapter="10">▶ 00:45:48 から見る</button></div>
+<div class="chapter-body has-slide">
+<div class="slide-stack">
+<figure><button class="thumb" type="button" data-image="slides/feedback-slide-06.png" data-title="フィードバック編・スライド6" aria-label="フィードバック編・スライド6を拡大"><img src="slides/feedback-slide-06.png" alt="フィードバック編・スライド6。講師の例。選んだ活動に印を付け、共通することを「自分の中にあるものを形にして表現する」とまとめている。" width="1600" height="1200"><span class="enlarge">＋ 拡大する</span></button><figcaption>フィードバック編・スライド6</figcaption></figure>
+</div>
+<div class="summary">
+<ol>
+<li>ワーク1で書いたものから、次に当てはまるものを3個以上選びます。<ul><li>面白いと感じるもの、熱中してしまうこと</li><li>することをやめられないもの</li><li>自分では当たり前にできるのに、他の人からすごいと言われること</li><li>苦もなくできること</li></ul></li>
+<li>選んだものに共通することを、一言にまとめます。</li>
+</ol>
+<p>記入文：「私が選んだものに共通するのは、＿＿＿＿＿＿です。」</p>
+<p>例（講師の場合）：「自分の中にあるものを形にして表現する」</p>
+</div>
+</div>
+</article>
+
+  </section>
+
+  <section id="work" aria-labelledby="work-title">
+    <h2 id="work-title">ワークと今後の学習の進め方</h2>
+<div class="panel">
+<ol class="flow">
+<li>講義（チャプター1〜8）を視聴します。</li>
+<li>ワーク1で活動と経験を書き出し、ワーク2で共通することを一言にまとめます。</li>
+<li><strong>書き出したものと一言を、個人セッションに持ってきてください。講師と一緒に、個性・強み・価値の出し方を言葉にしていきます。</strong></li>
+</ol>
+<p>この教材だけで、自分を言葉にしきる必要はありません。一言がしっくりこなくても、途中のままでも大丈夫です。</p>
+</div>
+  </section>
+
+  <section class="lesson-nav" aria-label="次の学習と個人セッション" data-current-lesson="3">
+    <div class="panel">
+      <h2>個人セッションの予約</h2>
+      <p>初回個人セッションの日程を先に予約し、その日を目標に学習とワークを進めてください。初回個人セッションはキックオフも兼ね、第1回・第2回のワークをもとに理解を深めます。</p>
+      <a class="booking-link" href="https://www.reservestock.jp/inquiry/164264" target="_blank" rel="noopener">個人セッションを予約する</a>
+      <p class="note">予約ページを開き、ページに表示される入力項目に必要事項を記入して送信してください。全5回の個人セッションで同じ予約ページを使います。</p>
+    </div>
+    <div class="panel" id="next-lesson"></div>
+  </section>
+</main>
+
+<footer>
+  <p class="back-to-list"><a href="../learn/index.html">← 学習ページの一覧へ戻る</a></p>
+  <p>第3回オンデマンド学習ページ</p>
+</footer>
+
+<dialog id="slide-dialog" aria-labelledby="image-title">
+  <div class="dialog-bar">
+    <p id="image-title"></p>
+    <div class="dialog-actions">
+      <a id="large-slide-link" href="#" target="_blank" rel="noopener">別のタブで開く</a>
+      <button class="close" type="button">閉じる</button>
+    </div>
+  </div>
+  <div class="image-scroll"><img id="large-slide" alt=""></div>
+</dialog>
+
+<script src="../js/media-player.js"></script>
+<script>
+(() => {
+  const video = document.getElementById('lecture-video');
+  const status = document.getElementById('video-status');
+  const listButtons = [...document.querySelectorAll('.chapter-list button')];
+  const fmt = s => {
+    s = Math.max(0, Math.floor(s));
+    const h = String(Math.floor(s / 3600)).padStart(2, '0');
+    const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+    const sec = String(s % 60).padStart(2, '0');
+    return `${h}:${m}:${sec}`;
+  };
+  function mark(chapter) {
+    listButtons.forEach(b => {
+      if (chapter && b.dataset.chapter === String(chapter)) b.setAttribute('aria-current', 'true');
+      else b.removeAttribute('aria-current');
+    });
+  }
+  function seekTo(time, chapter, play) {
+    const apply = () => {
+      video.currentTime = time;
+      status.textContent = `動画を ${fmt(time)} に移動しました。`;
+      if (play) {
+        const p = video.play();
+        if (p && p.catch) p.catch(() => {});
+      }
+    };
+    if (video.readyState >= 1) apply();
+    else video.addEventListener('loadedmetadata', apply, { once: true });
+    if (chapter) mark(chapter);
+    document.getElementById('video-section').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+  document.addEventListener('click', e => {
+    const seeker = e.target.closest('[data-time]');
+    if (seeker) {
+      e.preventDefault();
+      seekTo(Number(seeker.dataset.time), seeker.dataset.chapter || null, true);
+      return;
+    }
+    const thumb = e.target.closest('[data-image]');
+    if (thumb) {
+      document.getElementById('large-slide').src = thumb.dataset.image;
+      document.getElementById('large-slide-link').href = thumb.dataset.image;
+      document.getElementById('large-slide').alt = thumb.querySelector('img').alt;
+      document.getElementById('image-title').textContent = thumb.dataset.title;
+      document.getElementById('slide-dialog').showModal();
+    }
+  });
+  video.addEventListener('timeupdate', () => {
+    let current = null;
+    listButtons.forEach(b => { if (video.currentTime + 0.05 >= Number(b.dataset.time)) current = b.dataset.chapter; });
+    mark(current);
+  });
+  video.addEventListener('error', () => {
+    status.textContent = '動画を読み込めませんでした。動画ファイルの場所を確認してください。';
+  });
+  document.querySelectorAll('.collapse-end').forEach(button => {
+    button.addEventListener('click', () => {
+      const details = button.closest('details');
+      details.open = false;
+      details.querySelector('summary').focus();
+    });
+  });
+  const dialog = document.getElementById('slide-dialog');
+  dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', e => {
+    if (e.target === dialog) {
+      const r = dialog.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+    }
+  });
+})();
+</script>
+
+<script src="../learn/lessons.js"></script>
+<script>
+(() => {
+  const nav = document.querySelector('[data-current-lesson]');
+  const target = document.getElementById('next-lesson');
+  if (!nav || !target) return;
+  const current = Number(nav.dataset.currentLesson);
+  const next = (window.COHORT2_LESSONS || []).find(l => l.number === current + 1);
+  if (!next) return;
+  const h = document.createElement('h2');
+  h.textContent = '次の講義';
+  target.appendChild(h);
+  if (next.status === 'available' && next.href) {
+    const a = document.createElement('a');
+    a.className = 'next-link';
+    a.href = next.href;
+    a.textContent = '第' + next.number + '回へ進む';
+    target.appendChild(a);
+    const p = document.createElement('p');
+    p.textContent = '第' + next.number + '回「' + next.title + '」';
+    target.appendChild(p);
+  } else {
+    const s = document.createElement('span');
+    s.className = 'next-preparing';
+    s.textContent = '第' + next.number + '回へ進む（準備中）';
+    target.appendChild(s);
+    const p = document.createElement('p');
+    p.textContent = '第' + next.number + '回「' + next.title + '」は準備中です。公開したら、学習ページの一覧に追加します。';
+    target.appendChild(p);
+  }
+})();
+</script>
+</body>
+</html>

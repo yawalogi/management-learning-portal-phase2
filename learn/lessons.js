@@ -23,9 +23,9 @@ window.COHORT2_LESSONS = [
     number: 3,
     step: "ステップ2　自分の軸を知り、相手との違いを見る",
     title: "自分の軸",
-    summary: "自分の強み、価値の出し方、判断軸を整理します。",
-    status: "preparing",
-    href: ""
+    summary: "自分の「わがまま」を手がかりに、自分らしさや強み、価値の出し方を考えます。",
+    status: "available",
+    href: "../lesson03/index.html"
   },
   {
     number: 4,

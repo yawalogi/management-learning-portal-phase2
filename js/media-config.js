@@ -6,6 +6,7 @@
  *   "drive"   Google Drive のプレビューを埋め込む。driveFileId にファイルIDを入れる。
  * 第1回は本人が承認してYouTubeへ限定公開でアップロードしたv05の動画 dzWhzEdTOqM を使う（2026年12月23日）。
  * 第2回は本人が承認し、YouTubeへ限定公開でアップロードしたv08の動画 0oCAXXlmve4 を使う（2026年12月22日）。
+ * 第3回は本人が承認し、YouTubeへ限定公開でアップロードしたv02の動画 w5sSe3MAzgM を使う（2026年12月24日）。
  */
 window.COHORT2_MEDIA = {
   lesson01: {
@@ -18,6 +19,12 @@ window.COHORT2_MEDIA = {
     provider: "youtube",
     file: "../media/lesson02.mp4",
     youtubeId: "0oCAXXlmve4",
+    driveFileId: ""
+  },
+  lesson03: {
+    provider: "youtube",
+    file: "../media/lesson03.mp4",
+    youtubeId: "w5sSe3MAzgM",
     driveFileId: ""
   }
 };
