@@ -32,40 +32,40 @@ window.COHORT2_LESSONS = [
     step: "ステップ2　自分の軸を知り、相手との違いを見る",
     title: "他者の尊重と自分軸のバランス",
     summary: "自分の軸を持ちながら、価値観の異なる相手と仕事を進めることを考えます。",
-    status: "preparing",
-    href: ""
+    status: "available",
+    href: "../lesson04/index.html"
   },
   {
     number: 5,
     step: "ステップ3　違和感を、課題と未来に変える",
     title: "問題解決",
     summary: "違和感や問題意識を、仕事上の課題として整理します。",
-    status: "preparing",
-    href: ""
+    status: "available",
+    href: "../lesson05/index.html"
   },
   {
     number: 6,
     step: "ステップ3　違和感を、課題と未来に変える",
     title: "課題の深掘りと私のビジョン",
     summary: "実現したい未来やチームの方針を言葉にします。",
-    status: "preparing",
-    href: ""
+    status: "available",
+    href: "../lesson06/index.html"
   },
   {
     number: 7,
     step: "ステップ4　相手と仕事を進める言葉にする",
     title: "建設的なコミュニケーション",
     summary: "事実・解釈・判断を分け、相手との違いを確認する対話を考えます。",
-    status: "preparing",
-    href: ""
+    status: "available",
+    href: "../lesson07/index.html"
   },
   {
     number: 8,
     step: "ステップ4　相手と仕事を進める言葉にする",
     title: "根拠をもって伝える",
     summary: "相手が判断・行動できるように、問い・答え・根拠を組み立てます。",
-    status: "preparing",
-    href: ""
+    status: "available",
+    href: "../lesson08/index.html"
   }
 ];
 

@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>第7回 建設的なコミュニケーション｜オンデマンド学習ページ</title>
+<link rel="stylesheet" href="../js/gate.css">
+<script src="../js/gate.js"></script>
+<script src="../js/media-config.js"></script>
+<style>
+:root{font-family:'Yu Gothic','Hiragino Kaku Gothic ProN',Meiryo,sans-serif;color:#3d3128;background:#f6efe7;--ink:#3d3128;--accent:#9b5433;--soft:#fcf5ec;--line:#dfcdbd;--muted:#786a5d;--paper:#fffdf9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;line-height:1.85}
+a{color:#864e31}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid #557a85;outline-offset:3px}
+.skip{position:fixed;top:-80px;left:8px;background:#fff;padding:10px 14px;z-index:20}
+.skip:focus{top:8px}
+header.top{background:#fcf5ed;border-top:7px solid #cc8c65;border-bottom:1px solid var(--line)}
+.top-inner,main{width:min(100% - 32px,1040px);margin:auto}
+.top-inner{padding:22px 0 20px}
+.eyebrow{margin:0 0 4px;color:var(--accent);font-weight:700;font-size:14px}
+.nowrap{white-space:nowrap}
+h1{font-family:'Yu Mincho','Hiragino Mincho ProN',serif;font-size:clamp(26px,4.4vw,40px);line-height:1.35;margin:0;letter-spacing:.03em}
+.course{margin:6px 0 0;color:var(--muted);font-size:14px}
+main{padding-bottom:56px}
+.review-note{margin:16px 0 0;font-size:13px;color:var(--muted)}
+.player-wrap{margin-top:18px;background:#1d1713;border-radius:8px;overflow:hidden;box-shadow:0 10px 28px #4d2e1426}
+video[hidden]{display:none}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.video-status{margin:8px 2px 0;min-height:1.5em;font-size:14px;color:var(--muted)}
+section{margin-top:36px}
+h2{font-size:clamp(21px,3vw,26px);line-height:1.45;margin:0 0 14px;padding-bottom:8px;border-bottom:3px solid #cc8c65}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:20px 22px}
+.chapter-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chapter-list button{width:100%;display:grid;grid-template-columns:2.2em 5.4em minmax(0,1fr);align-items:center;gap:8px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;line-height:1.5}
+.chapter-list button:hover{background:#f5e6d7;border-color:#c9a98f}
+.chapter-list button[aria-current="true"]{background:#f4e1d0;border-color:#a65f3b}
+.ch-no{font-weight:700;color:var(--accent)}
+.ch-time{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+.hint{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.chapter{background:var(--paper);border:1px solid var(--line);border-top:8px solid #9d5b3b;border-radius:6px;padding:22px 26px 24px;margin:0 0 22px;scroll-margin-top:16px}
+.chapter-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 18px;margin-bottom:12px}
+.chapter h3{font-size:21px;line-height:1.5;margin:0}
+.seek{border:1px solid #a96844;background:#fff8ef;border-radius:5px;padding:4px 12px;font-size:14px;font-weight:700;color:#864e31;font-variant-numeric:tabular-nums}
+.seek:hover{background:#f4e1d0}
+.chapter-body{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.chapter-body.has-slide{grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:start}
+.slide-stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+.summary p{margin:0 0 14px}
+.summary p:last-child{margin-bottom:0}
+.summary strong{color:#5a3422}
+.summary h4{font-size:17px;margin:20px 0 8px}
+.summary ol,.summary ul{margin:0 0 14px;padding-left:1.4em}
+.summary li{margin:0 0 6px}
+.summary li ul{margin:4px 0 0}
+.summary details{margin:4px 0 14px}
+.summary details > summary{cursor:pointer;display:inline-block;font-size:15px;font-weight:700;color:var(--accent);padding:4px 0 6px;list-style:none;border-bottom:1px solid #d7b293;line-height:1.6}
+.summary details > summary::-webkit-details-marker{display:none}
+.summary details > summary .expand-label::after{content:' ＋';padding-left:4px}
+.summary details > summary .collapse-label{display:none}
+.summary details > summary .collapse-label::after{content:' −';padding-left:4px}
+.summary details[open] > summary .expand-label{display:none}
+.summary details[open] > summary .collapse-label{display:inline}
+.expanded-copy{margin-top:14px;border-left:3px solid #ead8c8;padding-left:14px}
+.collapse-end{margin-top:4px;border:0;background:none;padding:4px 0;font-size:15px;font-weight:700;color:var(--accent);border-bottom:1px solid #d7b293}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+figure{margin:0}
+.thumb{display:block;width:100%;padding:0;border:1px solid #e5d8ca;border-radius:5px;background:#fff;overflow:hidden;position:relative;line-height:0}
+.thumb img{display:block;width:100%;height:auto}
+.enlarge{position:absolute;right:6px;bottom:6px;background:#70543dea;color:#fff;font-size:12px;padding:3px 7px;border-radius:3px;line-height:1.5}
+figcaption{font-size:12px;color:#9a836d;margin-top:6px;line-height:1.5}
+.guide{margin-top:18px;background:#f8efe4;border-left:5px solid #b97852;border-radius:4px;padding:12px 16px}
+.guide h4{margin:0 0 6px;font-size:15px;color:#7e462c}
+.guide p,.guide ul{margin:0}
+.guide ul{padding-left:1.3em}
+.flow{margin:0;padding-left:1.5em}
+.flow li{margin:0 0 8px}
+.work-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.work-links a{display:inline-block;background:#fff8ef;border:1px solid #a96844;border-radius:5px;padding:6px 12px;text-decoration:none;font-weight:700;font-size:14px}
+.sentence{background:#fff8ef;border:1px solid var(--line);border-radius:5px;padding:8px 12px;margin:6px 0 12px}
+.sentence-label{font-weight:700}
+.log-note{margin:16px 0 0}
+dialog{width:min(1200px,96vw);max-height:94vh;border:0;border-radius:8px;padding:0;background:#fffaf3;color:var(--ink);box-shadow:0 20px 100px #0005;overflow:auto}
+dialog[open]{display:flex;flex-direction:column}
+.dialog-bar{flex-shrink:0}
+dialog::backdrop{background:#2c2319d9}
+.dialog-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px}
+.dialog-bar p{margin:0;font-weight:700;line-height:1.5}
+.close{border:1px solid #d9c3ae;border-radius:4px;padding:6px 12px;background:#fff;white-space:nowrap}
+.image-scroll{overflow:auto;padding:0 12px 12px}
+.image-scroll img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(94vh - 130px);margin:0 auto}
+.dialog-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.dialog-actions a{font-size:14px;white-space:nowrap}
+footer{width:min(100% - 32px,1040px);margin:auto;border-top:1px solid var(--line);padding:18px 0 28px;color:var(--muted);font-size:13px}
+.back-to-list{margin:14px 0 0}
+.back-to-list a{display:inline-block;font-weight:700;font-size:15px}
+footer .back-to-list{margin:0 0 8px}
+.lesson-nav{margin:34px 0 8px;display:grid;gap:14px}
+.lesson-nav .panel{display:grid;gap:8px}
+.lesson-nav h2{font-size:20px;margin:0}
+.next-link{display:inline-block;justify-self:start;background:#9b5e3b;color:#fff;border-radius:5px;padding:8px 16px;text-decoration:none;font-weight:700}
+.next-link:hover{background:#7f462c}
+.next-preparing{display:inline-block;justify-self:start;font-weight:700;color:#6d5b4c;background:#efe4d8;border:1px solid #dcc9b6;border-radius:999px;padding:4px 14px}
+.lesson-nav .booking-link{display:inline-block;justify-self:start;background:#fff;color:#864e31;border:2px solid #9b5e3b;border-radius:5px;padding:6px 14px;text-decoration:none;font-weight:700}
+@media(max-width:760px){
+ h1{font-size:25px}
+ .dialog-bar{flex-wrap:wrap;padding:10px 12px}
+ .dialog-bar p{flex:1 1 100%}
+ .dialog-actions{width:100%;justify-content:space-between}
+ .top-inner,main,footer{width:min(100% - 24px,1040px)}
+ .chapter-list{grid-template-columns:1fr}
+ .chapter-list button{grid-template-columns:2em 4.8em minmax(0,1fr);padding:9px 10px}
+ .chapter{padding:18px 16px 20px}
+ .chapter-body.has-slide{grid-template-columns:minmax(0,1fr)}
+ figure{max-width:420px}
+ .panel{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* supplement */
+.supplements{margin:20px 0 0;display:grid;gap:10px}
+.supplement{border:1px dashed #c09a78;border-radius:6px;background:var(--soft)}
+.supplement > summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;position:relative;padding:12px 40px 12px 14px;list-style:none;font-weight:700;line-height:1.6}
+.supplement > summary::-webkit-details-marker{display:none}
+.supplement > summary::after{content:'＋';position:absolute;right:14px;top:12px;color:var(--accent)}
+.supplement[open] > summary::after{content:'−'}
+.supplement-label{font-size:13px;color:#fff;background:#8a5a3c;border-radius:999px;padding:1px 10px;white-space:nowrap}
+.supplement-body{padding:0 16px 16px}
+.supplement-body p{margin:0 0 14px}
+.supplement-body .supplement-note{font-size:14px;color:#6d5b4c}
+.supplement-body .supplement-q{background:#fff;border-left:4px solid #b98764;padding:8px 12px;font-weight:700}
+/* /supplement */
+.slide-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;align-items:start;min-width:0}
+.summary h4+ul{margin-top:0}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+  <div class="top-inner">
+    <p class="eyebrow">第7回</p>
+    <h1>建設的なコミュニケーション</h1>
+    <p class="course">人を動かす立場になった人のための やわらかロジカルシンキング</p>
+    <p class="back-to-list"><a href="../learn/index.html">← 学習ページの一覧へ戻る</a></p>
+  </div>
+</header>
+
+<main id="main">
+  <section aria-label="講義動画" id="video-section">
+    <div class="player-wrap">
+      <video id="lecture-video" data-media-key="lesson07" controls preload="metadata" playsinline>
+        <source data-file="../media/lesson07.mp4" type="video/mp4">
+        お使いのブラウザでは動画を再生できません。
+      </video>
+    </div>
+    <p class="video-status" id="video-status" aria-live="polite"></p>
+  </section>
+
+  <section id="chapters" aria-labelledby="chapters-title">
+    <h2 id="chapters-title">チャプター</h2>
+    <div class="panel">
+      <ol class="chapter-list">
+<li><button type="button" data-time="0" data-chapter="1"><span class="ch-no">1</span><span class="ch-time">00:00:00</span><span>オープニング</span></button></li>
+<li><button type="button" data-time="34" data-chapter="2"><span class="ch-no">2</span><span class="ch-time">00:00:34</span><span>第5〜6回の振り返り</span></button></li>
+<li><button type="button" data-time="610" data-chapter="3"><span class="ch-no">3</span><span class="ch-time">00:10:10</span><span>今日の内容</span></button></li>
+<li><button type="button" data-time="639" data-chapter="4"><span class="ch-no">4</span><span class="ch-time">00:10:39</span><span>建設的なコミュニケーションとは何か</span></button></li>
+<li><button type="button" data-time="800" data-chapter="5"><span class="ch-no">5</span><span class="ch-time">00:13:20</span><span>事実と意見を切り分ける伝え方</span></button></li>
+<li><button type="button" data-time="1256" data-chapter="6"><span class="ch-no">6</span><span class="ch-time">00:20:56</span><span>正確に相手に伝えるために</span></button></li>
+<li><button type="button" data-time="1548" data-chapter="7"><span class="ch-no">7</span><span class="ch-time">00:25:48</span><span>コミュニケーションはキャッチボール</span></button></li>
+<li><button type="button" data-time="1666" data-chapter="8"><span class="ch-no">8</span><span class="ch-time">00:27:46</span><span>雲・雨・傘がそろっていても、伝わるとは限らない</span></button></li>
+<li><button type="button" data-time="1735" data-chapter="9"><span class="ch-no">9</span><span class="ch-time">00:28:55</span><span>隠れた前提とは何か</span></button></li>
+<li><button type="button" data-time="1902" data-chapter="10"><span class="ch-no">10</span><span class="ch-time">00:31:42</span><span>隠れた前提を探せ</span></button></li>
+<li><button type="button" data-time="2714" data-chapter="11"><span class="ch-no">11</span><span class="ch-time">00:45:14</span><span>相手の価値観や感じ方への興味・関心</span></button></li>
+<li><button type="button" data-time="2878" data-chapter="12"><span class="ch-no">12</span><span class="ch-time">00:47:58</span><span>今日のまとめ</span></button></li>
+<li><button type="button" data-time="2942" data-chapter="13"><span class="ch-no">13</span><span class="ch-time">00:49:02</span><span>ワーク：今回の進め方</span></button></li>
+<li><button type="button" data-time="3099" data-chapter="14"><span class="ch-no">14</span><span class="ch-time">00:51:39</span><span>ワークシートとAIへのプロンプト</span></button></li>
+</ol>
+      <p class="hint">チャプターを選ぶと、動画がそのチャプターの開始位置へ移動します。</p>
+    </div>
+  </section>
+
+  <section id="summaries" aria-labelledby="summaries-title">
+    <h2 id="summaries-title">チャプターごとの講義の要約</h2>
+    <p class="hint" style="margin:-4px 0 16px">講義の要約は、講師の発言をもとに編集したものです。</p>
+
+<article class="chapter" id="chapter-1">
+<div class="chapter-head"><h3>チャプター1　オープニング</h3><button class="seek" type="button" data-time="0" data-chapter="1">▶ 00:00:00 から見る</button></div>
+<div class="chapter-body">
+<div class="summary">
+<p><strong>ここからは講座の最後のパート「どう伝えるか」です。今回は建設的なコミュニケーションを扱います。</strong></p>
+<details class="read-more"><summary><span class="expand-label">続きを読む</span><span class="collapse-label">閉じる</span><span class="sr-only">：チャプター1の詳しい説明</span></summary><div class="expanded-copy">
+<p>「どう感じるか」「どう考えるか」を経て、人に伝え、一緒に進める段階に入ります。</p>
+<button class="collapse-end" type="button">閉じる<span class="sr-only">：チャプター1の詳しい説明</span></button></div></details>
+</div>
+</div>
+</article>
+
+<article class="chapter" id="chapter-2">
+<div class="chapter-head"><h3>チャプター2　第5〜6回の振り返り</h3><button class="seek" type="button" data-time="34" data-chapter="2">▶ 00:00:34 から見る</button></div>
+<div class="chapter-body has-slide">
+<div class="slide-stack">
+<figure><button class="thumb" type="button" data-image="slides/lecture-slide-08.png" data-title="講義編・スライド8" aria-label="講義編・スライド8を拡大"><img src="slides/lecture-slide-08.png" alt="講義編・スライド8。『私』という個人の私情を最大限に生かす" width="1600" height="1200" loading="lazy"><span class="enlarge">＋ 拡大する</span></button><figcaption>講義編・スライド8</figcaption></figure>
+<figure><button class="thumb" type="button" data-image="slides/lecture-slide-09.png" data-title="講義編・スライド9" aria-label="講義編・スライド9を拡大"><img src="slides/lecture-slide-09.png" alt="講義編・スライド9。『わがまま』であることを前提に、対話していく" width="1600" height="1200" loading="lazy"><span class="enlarge">＋ 拡大する</span></button><figcaption>講義編・スライド9</figcaption></figure>
+</div>
+<div class="summary">
+<p><strong>第6回で考えた「あるべき姿」は、私にとってのあるべき姿です。相手も同じとは限りません。</strong></p>
+<details class="read-more"><summary><span class="expand-label">続きを読む</span><span class="collapse-label">閉じる</span><span class="sr-only">：チャプター2の詳しい説明</span></summary><div class="expanded-copy">
+<p>問題は現状とあるべき姿の差で、細分化して解像度を上げると、解くべきところが見えてきます。あるべき姿の高さが変わると問題の捉え方が変わり、行動が変わります。</p>
+<p>自分のビジョンは、自分の個性と組織の方針が重なるところにあります。組織の方針と重なっていても、あくまで私の「わがまま」です。人を動かす立場にあると、自分の考えが正しいという前提になりがちです。だから「私はこう思うけれど、あなたはどう思う」と対話します。</p>
+<button class="collapse-end" type="button">閉じる<span class="sr-only">：チャプター2の詳しい説明</span></button></div></details>
+</div>
+</div>
+</article>
+
+<article class="chapter" id="chapter-3">
+<div class="chapter-head"><h3>チャプター3　今日の内容</h3><button class="seek" type="button" data-time="610" data-chapter="3">▶ 00:10:10 から見る</button></div>
+<div class="chapter-body has-slide">
+<div class="slide-stack">
+<figure><button class="thumb" type="button" data-image="slides/lecture-slide-10.png" data-title="講義編・スライド10" aria-label="講義編・スライド10を拡大"><img src="slides/lecture-slide-10.png" alt="講義編・スライド10。今日の内容" width="1600" height="1200" loading="lazy"><span class="enlarge">＋ 拡大する</span></button><figcaption>講義編・スライド10</figcaption></figure>
+</div>
+<div class="summary">
+<p><strong>「雲・雨・傘」と「隠れた前提」で、相手との違いを確認します。</strong></p>
+<details class="read-more"><summary><span class="expand-label">続きを読む</span><span class="collapse-label">閉じる</span><span class="sr-only">：チャプター3の詳しい説明</span></summary><div class="expanded-copy">
+<p>事実・解釈・判断を分け、自分にとって当たり前で省略していることを見直し、相手の考えも確認して、次の行動につなげます。</p>
+<button class="collapse-end" type="button">閉じる<span class="sr-only">：チャプター3の詳しい説明</span></button></div></details>
+</div>
+</div>
+</article>
+
+<article class="chapter" id="chapter-4">
+<div class="chapter-head"><h3>チャプター4　建設的なコミュニケーションとは何か</h3><button class="seek" type="button" data-time="639" data-chapter="4">▶ 00:10:39 から見る</button></div>
+<div class="chapter-body has-slide">
+<div class="slide-stack">
+<figure><button class="thumb" type="button" data-image="slides/lecture-slide-11.png" data-title="講義編・スライド11" aria-label="講義編・スライド11を拡大"><img src="slides/lecture-slide-11.png" alt="講義編・スライド11。建設的なコミュニケーションとは何か" width="1600" height="1200" loading="lazy"><span class="enlarge">＋ 拡大する</span></button><figcaption>講義編・スライド11</figcaption></figure>
+</div>
+<div class="summary">
+<p><strong>表面の「何をするか」だけでなく、その背後にある事実・捉え方・したいことまで、キャッチボールの中で違いを確かめます。</strong></p>
+<details class="read-more"><summary><span class="expand-label">続きを読む</span><span class="collapse-label">閉じる</span><span class="sr-only">：チャプター4の詳しい説明</span></summary><div class="expanded-copy">
+<p>ふだんの会話は、実行計画やアクションプランが中心です。その前にある「何があって、どう捉えて、何をしたいのか」がブラックボックスのままだと、表面で対立しやすくなります。自分にも相手にも、それぞれの事情があります。</p>
+<button class="collapse-end" type="button">閉じる<span class="sr-only">：チャプター4の詳しい説明</span></button></div></details>
+</div>
+</div>
+</article>
+
+<article class="chapter" id="chapter-5">
+<div class="chapter-head"><h3>チャプター5　事実と意見を切り分ける伝え方</h3><button class="seek" type="button" data-time="800" data-chapter="5">▶ 00:13:20 から見る</button></div>
+<div class="chapter-body">
+<div class="summary">
+<p><strong>雲は事実、雨は解釈・推測、傘は判断・提案です。雨と傘は、どちらも意見です。</strong></p>
+<details class="read-more"><summary><span class="expand-label">続きを読む</span><span class="collapse-label">閉じる</span><span class="sr-only">：チャプター5の詳しい説明</span></summary><div class="expanded-copy">
+<p>「空に雲が出ている」は、誰が見ても確認できる事実です。「雨が降りそうだ」は自分の解釈で、「傘を持っていこう」は解釈を踏まえた判断です。</p>
+<p>私たちは、この3つを分けずに、一部を省略して話しがちです。子どもが台所の親に「お腹すいた」とだけ言うように、事実だけを言って何をしてほしいか伝えないことがあります。逆に「麦茶ちょうだい」のように、判断や要望だけを言うこともあります。自分にとって当たり前のことほど省略されます。事実や解釈の捉え方が違うと、同じ場にいても結論が食い違います。</p>
+<button class="collapse-end" type="button">閉じる<span class="sr-only">：チャプター5の詳しい説明</span></button></div></details>
+</div>
+<div class="slide-grid">
+<figure><button class="thumb" type="button" data-image="slides/lecture-slide-12.png" data-title="講義編・スライド12" aria-label="講義編・スライド12を拡大"><img src="slides/lecture-slide-12.png" alt="講義編・スライド12。事実と意見を切り分ける伝え方" width="1600" height="1200" loading="lazy"><span class="enlarge">＋ 拡大する</span></button><figcaption>講義編・スライド12</figcaption></figure>
+<figure><button class="thumb" type="button" data-image="slides/lecture-slide-13.png" data-title="講義編・スライド13" aria-label="講義編・スライド13を拡大"><img src="slides/lecture-slide-13.png" alt="講義編・スライド13。普段、私たちの頭の中では…" width="1600" height="1200" loading="lazy"><span class="enlarge">＋ 拡大する</span></button><figcaption>講義編・スライド13</figcaption></figure>
+<figure><button class="thumb" type="button" data-image="slides/lecture-slide-16.png" data-title="講義編・スライド16" aria-label="講義編・スライド16を拡大"><img src="slides/lecture-slide-16.png" alt="講義編・スライド16。ところが" width="1600" height="1200" loading="lazy"><span class="enlarge">＋ 拡大する</span></button><figcaption>講義編・スライド16</figcaption></figure>
+</div>
+</div>
+</article>
+
+<article class="chapter" id="chapter-6">
+<div class="chapter-head"><h3>チャプター6　正確に相手に伝えるために</h3><button class="seek" type="button" data-time="1256" data-chapter="6">▶ 00:20:56 から見る</button></div>
+<div class="chapter-body has-slide">
+<div class="slide-stack">
+<figure><button class="thumb" type="button" data-image="slides/lecture-slide-17.png" data-title="講義編・スライド17" aria-label="講義編・スライド17を拡大"><img src="slides/lecture-slide-17.png" alt="講義編・スライド17。正確に相手に伝えるために" width="1600" height="1200" loading="lazy"><span class="enlarge">＋ 拡大する</span></button><figcaption>講義編・スライド17</figcaption></figure>
+</div>
+<div class="summary">
+<p><strong>雲・雨・傘はセットで伝え、事実と意見が分かれて見える言い方にします。</strong></p>
+<details class="read-more"><summary><span class="expand-label">続きを読む</span><span class="collapse-label">閉じる</span><span class="sr-only">：チャプター6の詳しい説明</span></summary><div class="expanded-copy">
+<ul>
+<li>雲（事実）は「ある・ない」「した」で確かめられることです。「たくさんのお客様」より「10人のお客様」と、数で示します。</li>
+<li>雨（解釈）は、多い・少ない、長い・短い、良い・悪い、できる・できない、見える、なるだろう、などです。</li>
+<li>傘（考え）は、したい、必要だ、すべきだ、などです。</li>
+</ul>
+<p>完全に分けられなくてもかまいません。「ここには自分の主観が入っている」と自覚して伝えます。事実だけだと相手は何をすればよいか分からず、判断だけだと理由が分かりません。</p>
+<button class="collapse-end" type="button">閉じる<span class="sr-only">：チャプター6の詳しい説明</span></button></div></details>
+</div>
+</div>
+</article>
+
+<article class="chapter" id="chapter-7">
+<div class="chapter-head"><h3>チャプター7　コミュニケーションはキャッチボール</h3><button class="seek" type="button" data-time="1548" data-chapter="7">▶ 00:25:48 から見る</button></div>
+<div class="chapter-body has-slide">
+<div class="slide-stack">
+<figure><button class="thumb" type="button" data-image="slides/lecture-slide-18.png" data-title="講義編・スライド18" aria-label="講義編・スライド18を拡大"><img src="slides/lecture-slide-18.png" alt="講義編・スライド18。コミュニケーションはキャッチボール" width="1600" height="1200" loading="lazy"><span class="enlarge">＋ 拡大する</span></button><figcaption>講義編・スライド18</figcaption></figure>
+</div>
+<div class="summary">
+<p><strong>相手の雲・雨・傘も、キャッチボールで埋めていきます。</strong></p>
+<details class="read-more"><summary><span class="expand-label">続きを読む</span><span class="collapse-label">閉じる</span><span class="sr-only">：チャプター7の詳しい説明</span></summary><div class="expanded-copy">
+<p>相手が3つをそろえて話してくれるとは限りません。次のように尋ねます。</p>
+<ul>
+<li>「前提条件を確認してみましょう」</li>
+<li>「現在はどうなっているのですか」</li>
+<li>「経緯をもう少し説明していただけますか」</li>
+<li>「私は○○という事実を踏まえて××と考えましたが、あなたはいかがですか」</li>
+</ul>
+<p>どちらが正しいかで対立する前に、相手が見ている雲や雨を確かめます。</p>
+<button class="collapse-end" type="button">閉じる<span class="sr-only">：チャプター7の詳しい説明</span></button></div></details>
+</div>
+</div>
+</article>
+
+<article class="chapter" id="chapter-8">
+<div class="chapter-head"><h3>チャプター8　雲・雨・傘がそろっていても、伝わるとは限らない</h3><button class="seek" type="button" data-time="1666" data-chapter="8">▶ 00:27:46 から見る</button></div>
+<div class="chapter-body has-slide">
+<div class="slide-stack">
+<figure><button class="thumb" type="button" data-image="slides/lecture-slide-19.png" data-title="講義編・スライド19" aria-label="講義編・スライド19を拡大"><img src="slides/lecture-slide-19.png" alt="講義編・スライド19。雲・雨・傘がそろっていても、伝わるとは限らない" width="1600" height="1200" loading="lazy"><span class="enlarge">＋ 拡大する</span></button><figcaption>講義編・スライド19</figcaption></figure>
+</div>
+<div class="summary">
+<p><strong>3つをそろえて伝え、「わかりました」と返ってきても、食い違うことがあります。</strong></p>
+<details class="read-more"><summary><span class="expand-label">続きを読む</span><span class="collapse-label">閉じる</span><span class="sr-only">：チャプター8の詳しい説明</span></summary><div class="expanded-copy">
+<p>金曜日に「来週使う資料なので、来週までに作っておいて」と頼みました。翌週月曜の朝に確認すると、相手は「今週の金曜日までだと思っていた」と答えます。</p>
+<button class="collapse-end" type="button">閉じる<span class="sr-only">：チャプター8の詳しい説明</span></button></div></details>
+</div>
+</div>
+</article>
+
+<article class="chapter" id="chapter-9">
+<div class="chapter-head"><h3>チャプター9　隠れた前提とは何か</h3><button class="seek" type="button" data-time="1735" data-chapter="9">▶ 00:28:55 から見る</button></div>
+<div class="chapter-body has-slide">
+<div class="slide-stack">
+<figure><button class="thumb" type="button" data-image="slides/lecture-slide-20.png" data-title="講義編・スライド20" aria-label="講義編・スライド20を拡大"><img src="slides/lecture-slide-20.png" alt="講義編・スライド20。隠れた前提とは何か" width="1600" height="1200" loading="lazy"><span class="enlarge">＋ 拡大する</span></button><figcaption>講義編・スライド20</figcaption></figure>
+<figure><button class="thumb" type="button" data-image="slides/lecture-slide-21.png" data-title="講義編・スライド21" aria-label="講義編・スライド21を拡大"><img src="slides/lecture-slide-21.png" alt="講義編・スライド21。『来週まで』の隠れた前提" width="1600" height="1200" loading="lazy"><span class="enlarge">＋ 拡大する</span></button><figcaption>講義編・スライド21</figcaption></figure>
+</div>
+<div class="summary">
+<p><strong>自分には当たり前で、言葉にしていないルールや基準が「隠れた前提」です。相手にも当たり前とは限りません。</strong></p>
+<details class="read-more"><summary><span class="expand-label">続きを読む</span><span class="collapse-label">閉じる</span><span class="sr-only">：チャプター9の詳しい説明</span></summary><div class="expanded-copy">
+<p>「来週まで」を、一方は「翌週月曜の朝まで」、もう一方は「翌週の金曜日まで」と受け取っていました。隠れた前提は気づきにくいものです。伝えるときは自分に、伝わらないときは相手にも、見えていない前提がないかを疑います。</p>
+<button class="collapse-end" type="button">閉じる<span class="sr-only">：チャプター9の詳しい説明</span></button></div></details>
+</div>
+</div>
+</article>
+
+<article class="chapter" id="chapter-10">
+<div class="chapter-head"><h3>チャプター10　隠れた前提を探せ</h3><button class="seek" type="button" data-time="1902" data-chapter="10">▶ 00:31:42 から見る</button></div>
+<div class="chapter-body">
+<div class="summary">
+<p><strong>もっともに聞こえる理屈の奥にも、言われないと気づかない前提があります。</strong></p>
+<details class="read-more"><summary><span class="expand-label">続きを読む</span><span class="collapse-label">閉じる</span><span class="sr-only">：チャプター10の詳しい説明</span></summary><div class="expanded-copy">
+<p><strong>①「新商品は高機能だから、売れるだろう」</strong>　奥には「顧客は高機能な製品を求めているはずだ」という前提があります。講師は、携帯電話の機能を競っていた日本のメーカーが、この前提を疑わなかった例を挙げています。</p>
+<p><strong>②「小売価格を下げたから、売れるだろう」</strong>　「ニーズがある」「顧客が商品を知っている」「販路がある」がそろっていて初めて成り立ちます。</p>
+<p><strong>③ 納期が翌日午前の資料を途中にして、部下が「予定があるので明日の朝対応します」と退勤した</strong>　「責任感が薄い」と感じる側には、「必要なときは無理をしてでもやり切るものだ」という前提があるかもしれません。相手の側には、「集中できる状態で働くほうがよい」「時間内に終わらない仕事は量や優先順位を調整する」「私生活の予定を守ることも、長く働くために大事」という前提があるかもしれません。どちらもあり得る価値観です。</p>
+<button class="collapse-end" type="button">閉じる<span class="sr-only">：チャプター10の詳しい説明</span></button></div></details>
+</div>
+<div class="slide-grid">
+<figure><button class="thumb" type="button" data-image="slides/lecture-slide-22.png" data-title="講義編・スライド22" aria-label="講義編・スライド22を拡大"><img src="slides/lecture-slide-22.png" alt="講義編・スライド22。隠れた前提を探せ①" width="1600" height="1200" loading="lazy"><span class="enlarge">＋ 拡大する</span></button><figcaption>講義編・スライド22</figcaption></figure>
+<figure><button class="thumb" type="button" data-image="slides/lecture-slide-23.png" data-title="講義編・スライド23" aria-label="講義編・スライド23を拡大"><img src="slides/lecture-slide-23.png" alt="講義編・スライド23。隠れた前提を探せ②" width="1600" height="1200" loading="lazy"><span class="enlarge">＋ 拡大する</span></button><figcaption>講義編・スライド23</figcaption></figure>
+<figure><button class="thumb" type="button" data-image="slides/lecture-slide-24.png" data-title="講義編・スライド24" aria-label="講義編・スライド24を拡大"><img src="slides/lecture-slide-24.png" alt="講義編・スライド24。隠れた前提を探せ③" width="1600" height="1200" loading="lazy"><span class="enlarge">＋ 拡大する</span></button><figcaption>講義編・スライド24</figcaption></figure>
+<figure><button class="thumb" type="button" data-image="slides/lecture-slide-25.png" data-title="講義編・スライド25" aria-label="講義編・スライド25を拡大"><img src="slides/lecture-slide-25.png" alt="講義編・スライド25。Aさんの側の隠れた前提もある？" width="1600" height="1200" loading="lazy"><span class="enlarge">＋ 拡大する</span></button><figcaption>講義編・スライド25</figcaption></figure>
+</div>
+</div>
+</article>
+
+<article class="chapter" id="chapter-11">
+<div class="chapter-head"><h3>チャプター11　相手の価値観や感じ方への興味・関心</h3><button class="seek" type="button" data-time="2714" data-chapter="11">▶ 00:45:14 から見る</button></div>
+<div class="chapter-body has-slide">
+<div class="slide-stack">
+<figure><button class="thumb" type="button" data-image="slides/lecture-slide-27.png" data-title="講義編・スライド27" aria-label="講義編・スライド27を拡大"><img src="slides/lecture-slide-27.png" alt="講義編・スライド27。相手の価値観や感じ方への興味・関心" width="1600" height="1200" loading="lazy"><span class="enlarge">＋ 拡大する</span></button><figcaption>講義編・スライド27</figcaption></figure>
+<figure><button class="thumb" type="button" data-image="slides/lecture-slide-28.png" data-title="講義編・スライド28" aria-label="講義編・スライド28を拡大"><img src="slides/lecture-slide-28.png" alt="講義編・スライド28。自分の丸ごとと相手の丸ごとで関わるコミュニケーション" width="1600" height="1200" loading="lazy"><span class="enlarge">＋ 拡大する</span></button><figcaption>講義編・スライド28</figcaption></figure>
+</div>
+<div class="summary">
+<p><strong>役割や責任の話だけでなく、丸ごとの自分と丸ごとの相手で関わるのが、建設的なコミュニケーションです。</strong></p>
+<details class="read-more"><summary><span class="expand-label">続きを読む</span><span class="collapse-label">閉じる</span><span class="sr-only">：チャプター11の詳しい説明</span></summary><div class="expanded-copy">
+<p>自分の見方は、自分なりの感じ方・考え方を反映しています。相手にも同じように、相手なりのものがあります。「私は本音ではこうありたくて、ここを問題だと感じている。あなたはどう感じていて、それが行動とどうつながっていますか」と関わります。</p>
+<button class="collapse-end" type="button">閉じる<span class="sr-only">：チャプター11の詳しい説明</span></button></div></details>
+</div>
+</div>
+</article>
+
+<article class="chapter" id="chapter-12">
+<div class="chapter-head"><h3>チャプター12　今日のまとめ</h3><button class="seek" type="button" data-time="2878" data-chapter="12">▶ 00:47:58 から見る</button></div>
+<div class="chapter-body has-slide">
+<div class="slide-stack">
+<figure><button class="thumb" type="button" data-image="slides/lecture-slide-29.png" data-title="講義編・スライド29" aria-label="講義編・スライド29を拡大"><img src="slides/lecture-slide-29.png" alt="講義編・スライド29。今日のまとめ" width="1600" height="1200" loading="lazy"><span class="enlarge">＋ 拡大する</span></button><figcaption>講義編・スライド29</figcaption></figure>
+</div>
+<div class="summary">
+<p><strong>建設的なコミュニケーションは、自分の正しさを通すことではなく、相手との違いを確認しながら次の行動をつくることです。</strong></p>
+<details class="read-more"><summary><span class="expand-label">続きを読む</span><span class="collapse-label">閉じる</span><span class="sr-only">：チャプター12の詳しい説明</span></summary><div class="expanded-copy">
+<p>雲・雨・傘は、自分の考えを整理するだけでなく、相手との違いを見えるようにする道具です。相手の価値観や感じ方を決めつけず、隠れた前提まで確かめます。</p>
+<button class="collapse-end" type="button">閉じる<span class="sr-only">：チャプター12の詳しい説明</span></button></div></details>
+</div>
+</div>
+</article>
+
+<article class="chapter" id="chapter-13">
+<div class="chapter-head"><h3>チャプター13　ワーク：今回の進め方</h3><button class="seek" type="button" data-time="2942" data-chapter="13">▶ 00:49:02 から見る</button></div>
+<div class="chapter-body has-slide">
+<div class="slide-stack">
+<figure><button class="thumb" type="button" data-image="slides/feedback-slide-02.png" data-title="フィードバック編・スライド2" aria-label="フィードバック編・スライド2を拡大"><img src="slides/feedback-slide-02.png" alt="フィードバック編・スライド2。今回のワーク" width="1600" height="1200" loading="lazy"><span class="enlarge">＋ 拡大する</span></button><figcaption>フィードバック編・スライド2</figcaption></figure>
+<figure><button class="thumb" type="button" data-image="slides/feedback-slide-03.png" data-title="フィードバック編・スライド3" aria-label="フィードバック編・スライド3を拡大"><img src="slides/feedback-slide-03.png" alt="フィードバック編・スライド3。ワークシートA：自分の雲・雨・傘を書く" width="1600" height="1200" loading="lazy"><span class="enlarge">＋ 拡大する</span></button><figcaption>フィードバック編・スライド3</figcaption></figure>
+</div>
+<div class="summary">
+<p><strong>目的：自分の見方を正しさとして通すのではなく、相手との違いを確認して次の行動をつくります。</strong></p>
+<p>うまくいかなかったコミュニケーションを1つ選びます。</p>
+<ol>
+<li>雲・雨・傘に分けて書きます（ワークシートA）。完璧に分けられなくてかまいません。雲は前提や経緯も含むので、分量が多くなりがちです。</li>
+</ol>
+<p>次の2〜6は、AIを使う場合の進め方です。<strong>AIの利用は任意で、使わなくてもワークは進められます。</strong>使う場合は、社名や個人名などが分からないようにして入力してください。</p>
+<ol start="2">
+<li>AIに、雲・雨・傘がそろっているかを確認してもらいます（プロンプト①）。</li>
+<li>AIに、自分の隠れた前提の候補を出してもらいます（プロンプト②）。</li>
+<li>出てきた候補を参考に、自分の隠れた前提を自分の言葉で書きます。</li>
+<li>AIに、自分とは全く違う価値観の人が持ちそうな前提を出してもらいます（プロンプト③）。</li>
+<li>その前提に立つと相手はどんな行動をとりそうか、相手に確認したいことや次にかけたい言葉を考えます（ワークシートB）。</li>
+</ol>
+<p>AIを使わない場合も、4と6は自分で考えて書けます。</p>
+</div>
+</div>
+</article>
+
+<article class="chapter" id="chapter-14">
+<div class="chapter-head"><h3>チャプター14　ワークシートとAIへのプロンプト</h3><button class="seek" type="button" data-time="3099" data-chapter="14">▶ 00:51:39 から見る</button></div>
+<div class="chapter-body">
+<div class="summary">
+<ul>
+<li>プロンプト①〜③は、下の配布資料からコピーできます。3つは同じチャットで続けて使います。</li>
+<li>プロンプト①は、書き直すのではなく、足りない点を指摘してもらうものです。</li>
+<li>出てきた前提は断定ではありません。しっくりくるもの、違和感があるものを自分で選び直します。</li>
+<li>相手が実際にその価値観を持っているかは分かりません。「自分とは違うものを持っているかもしれない」と一拍置くための手がかりです。</li>
+</ul>
+</div>
+<div class="slide-grid">
+<figure><button class="thumb" type="button" data-image="slides/feedback-slide-04.png" data-title="フィードバック編・スライド4" aria-label="フィードバック編・スライド4を拡大"><img src="slides/feedback-slide-04.png" alt="フィードバック編・スライド4。プロンプト①" width="1600" height="1200" loading="lazy"><span class="enlarge">＋ 拡大する</span></button><figcaption>フィードバック編・スライド4</figcaption></figure>
+<figure><button class="thumb" type="button" data-image="slides/feedback-slide-05.png" data-title="フィードバック編・スライド5" aria-label="フィードバック編・スライド5を拡大"><img src="slides/feedback-slide-05.png" alt="フィードバック編・スライド5。プロンプト②" width="1600" height="1200" loading="lazy"><span class="enlarge">＋ 拡大する</span></button><figcaption>フィードバック編・スライド5</figcaption></figure>
+<figure><button class="thumb" type="button" data-image="slides/feedback-slide-06.png" data-title="フィードバック編・スライド6" aria-label="フィードバック編・スライド6を拡大"><img src="slides/feedback-slide-06.png" alt="フィードバック編・スライド6。プロンプト③" width="1600" height="1200" loading="lazy"><span class="enlarge">＋ 拡大する</span></button><figcaption>フィードバック編・スライド6</figcaption></figure>
+<figure><button class="thumb" type="button" data-image="slides/feedback-slide-07.png" data-title="フィードバック編・スライド7" aria-label="フィードバック編・スライド7を拡大"><img src="slides/feedback-slide-07.png" alt="フィードバック編・スライド7。ワークシートB" width="1600" height="1200" loading="lazy"><span class="enlarge">＋ 拡大する</span></button><figcaption>フィードバック編・スライド7</figcaption></figure>
+</div>
+</div>
+</article>
+
+  </section>
+
+  <section id="supplement" aria-labelledby="supplement-title">
+    <h2 id="supplement-title">補足解説</h2>
+    <div class="panel">
+<p>講義の質疑などをもとにした補足です。質問を選ぶと開きます。</p>
+<div class="supplements">
+<details class="supplement"><summary><span class="supplement-label">補足</span><span>隠れた前提には、どうすれば気づけますか</span></summary><div class="supplement-body">
+<p>自分と違う人と関わる経験が手がかりになります。社外の人、職種の違う人、仕事以外の人間関係などです。</p>
+<p>性別や年齢、所属が同じだと、ひとくくりに考えがちですが、一人ひとりの感じ方は違います。うまくいかないときや、「何かおかしい」「普通と違う」と感じたときは、自分が当たり前にしている前提を見直す機会です。</p>
+</div></details>
+<details class="supplement"><summary><span class="supplement-label">補足</span><span>雲・雨・傘で聞くと、相手を問い詰めているようになりませんか</span></summary><div class="supplement-body">
+<p>事実や根拠を順に聞くだけだと、尋問のようになりがちです。かといって、すぐに助言をしても相手は納得しにくくなります。</p>
+<p>「しんどいんだね」「焦っているんだね」と、まず相手の気持ちを聞きます。特に1対1では、時間の7割ほどを気持ちを聞くことに使い、雲・雨・傘の確認は残りの時間で行うくらいを目安にします。</p>
+</div></details>
+<details class="supplement"><summary><span class="supplement-label">補足</span><span>AIが出した内容は、そのまま使ってよいですか</span></summary><div class="supplement-body">
+<p>出力をそのまま答えにせず、読んだうえで、自分の言葉に書き直してください。隠れた前提を確認するワークでも、書き直した言葉を次のAIへの依頼に使います。</p>
+</div></details>
+<details class="supplement"><summary><span class="supplement-label">補足</span><span>相手と考えが違うまま、仕事を進めるときは</span></summary><div class="supplement-body">
+<p>自分に理由があって伝えているように、相手にも雲・雨・傘があります。「自分はこう考えている。あなたはこう考えているのですね」と、互いの背景をやり取りします。時間がないときほど、自分の話だけになりやすいので意識します。</p>
+</div></details>
+</div>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="work-title">
+    <h2 id="work-title">ワークと今後の学習の進め方</h2>
+<div class="panel">
+<ol class="flow">
+<li>講義（チャプター1〜12）を視聴します。</li>
+<li>うまくいかなかったコミュニケーションを1つ、雲・雨・傘と隠れた前提に分けて書き、相手にかけたい言葉を考えます。</li>
+<li><strong>書いたワークシートを個人セッションに持ってきてください。</strong></li>
+</ol>
+<p>書く内容は、相手が特定されない範囲にしてください。</p>
+</div>
+  </section>
+
+  <section id="downloads" aria-labelledby="downloads-title">
+    <h2 id="downloads-title">配布資料</h2>
+    <div class="panel">
+<ul class="work-links">
+<li><a href="files/lecture.pdf" download="第7回_講義資料.pdf">講義資料（PDF）</a></li>
+<li><a href="files/feedback.pdf" download="第7回_フィードバック資料（ワークシート・AIへの依頼文）.pdf">フィードバック資料・ワークシート・AIへの依頼文（PDF）</a></li>
+</ul>
+    </div>
+  </section>
+
+  <section class="lesson-nav" aria-label="次の学習と個人セッション" data-current-lesson="7">
+    <div class="panel">
+      <h2>個人セッションの予約</h2>
+      <p>初回個人セッションの日程を先に予約し、その日を目標に学習とワークを進めてください。初回個人セッションはキックオフも兼ね、第1回・第2回のワークをもとに理解を深めます。</p>
+      <a class="booking-link" href="https://www.reservestock.jp/inquiry/164264" target="_blank" rel="noopener">個人セッションを予約する</a>
+      <p class="note">予約ページを開き、ページに表示される入力項目に必要事項を記入して送信してください。全5回の個人セッションで同じ予約ページを使います。</p>
+    </div>
+    <div class="panel" id="next-lesson"></div>
+  </section>
+</main>
+
+<footer>
+  <p class="back-to-list"><a href="../learn/index.html">← 学習ページの一覧へ戻る</a></p>
+  <p>第7回オンデマンド学習ページ</p>
+</footer>
+
+<dialog id="slide-dialog" aria-labelledby="image-title">
+  <div class="dialog-bar">
+    <p id="image-title"></p>
+    <div class="dialog-actions">
+      <a id="large-slide-link" href="#" target="_blank" rel="noopener">別のタブで開く</a>
+      <button class="close" type="button">閉じる</button>
+    </div>
+  </div>
+  <div class="image-scroll"><img id="large-slide" alt=""></div>
+</dialog>
+
+<script src="../js/media-player.js"></script>
+<script>
+(() => {
+  const video = document.getElementById('lecture-video');
+  const status = document.getElementById('video-status');
+  const listButtons = [...document.querySelectorAll('.chapter-list button')];
+  const fmt = s => {
+    s = Math.max(0, Math.floor(s));
+    const h = String(Math.floor(s / 3600)).padStart(2, '0');
+    const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+    const sec = String(s % 60).padStart(2, '0');
+    return `${h}:${m}:${sec}`;
+  };
+  function mark(chapter) {
+    listButtons.forEach(b => {
+      if (chapter && b.dataset.chapter === String(chapter)) b.setAttribute('aria-current', 'true');
+      else b.removeAttribute('aria-current');
+    });
+  }
+  function seekTo(time, chapter, play) {
+    const apply = () => {
+      video.currentTime = time;
+      status.textContent = `動画を ${fmt(time)} に移動しました。`;
+      if (play) {
+        const p = video.play();
+        if (p && p.catch) p.catch(() => {});
+      }
+    };
+    if (video.readyState >= 1) apply();
+    else video.addEventListener('loadedmetadata', apply, { once: true });
+    if (chapter) mark(chapter);
+    document.getElementById('video-section').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+  document.addEventListener('click', e => {
+    const seeker = e.target.closest('[data-time]');
+    if (seeker) {
+      e.preventDefault();
+      seekTo(Number(seeker.dataset.time), seeker.dataset.chapter || null, true);
+      return;
+    }
+    const thumb = e.target.closest('[data-image]');
+    if (thumb) {
+      document.getElementById('large-slide').src = thumb.dataset.image;
+      document.getElementById('large-slide-link').href = thumb.dataset.image;
+      document.getElementById('large-slide').alt = thumb.querySelector('img').alt;
+      document.getElementById('image-title').textContent = thumb.dataset.title;
+      document.getElementById('slide-dialog').showModal();
+    }
+  });
+  video.addEventListener('timeupdate', () => {
+    let current = null;
+    listButtons.forEach(b => { if (video.currentTime + 0.05 >= Number(b.dataset.time)) current = b.dataset.chapter; });
+    mark(current);
+  });
+  video.addEventListener('error', () => {
+    status.textContent = '動画を読み込めませんでした。動画ファイルの場所を確認してください。';
+  });
+  document.querySelectorAll('.collapse-end').forEach(button => {
+    button.addEventListener('click', () => {
+      const details = button.closest('details');
+      details.open = false;
+      details.querySelector('summary').focus();
+    });
+  });
+  const dialog = document.getElementById('slide-dialog');
+  dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', e => {
+    if (e.target === dialog) {
+      const r = dialog.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+    }
+  });
+})();
+</script>
+
+<script src="../learn/lessons.js"></script>
+<script>
+(() => {
+  const nav = document.querySelector('[data-current-lesson]');
+  const target = document.getElementById('next-lesson');
+  if (!nav || !target) return;
+  const current = Number(nav.dataset.currentLesson);
+  const next = (window.COHORT2_LESSONS || []).find(l => l.number === current + 1);
+  if (!next) return;
+  const h = document.createElement('h2');
+  h.textContent = '次の講義';
+  target.appendChild(h);
+  if (next.status === 'available' && next.href) {
+    const a = document.createElement('a');
+    a.className = 'next-link';
+    a.href = next.href;
+    a.textContent = '第' + next.number + '回へ進む';
+    target.appendChild(a);
+    const p = document.createElement('p');
+    p.textContent = '第' + next.number + '回「' + next.title + '」';
+    target.appendChild(p);
+  } else {
+    const s = document.createElement('span');
+    s.className = 'next-preparing';
+    s.textContent = '第' + next.number + '回へ進む（準備中）';
+    target.appendChild(s);
+    const p = document.createElement('p');
+    p.textContent = '第' + next.number + '回「' + next.title + '」は準備中です。公開したら、学習ページの一覧に追加します。';
+    target.appendChild(p);
+  }
+})();
+</script>
+</body>
+</html>

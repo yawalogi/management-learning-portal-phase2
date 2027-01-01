@@ -26,5 +26,41 @@ window.COHORT2_MEDIA = {
     file: "../media/lesson03.mp4",
     youtubeId: "w5sSe3MAzgM",
     driveFileId: ""
+  },
+  lesson04: {
+    provider: "youtube",
+    file: "../media/lesson04.mp4",
+    youtubeId: "F1N_vYMz6LQ",
+    driveFileId: ""
+  },
+  lesson05: {
+    provider: "youtube",
+    file: "../media/lesson05.mp4",
+    youtubeId: "1ISng3Tv8Rw",
+    driveFileId: ""
+  },
+  lesson06: {
+    provider: "youtube",
+    file: "../media/lesson06.mp4",
+    youtubeId: "wd04JPhXElo",
+    driveFileId: ""
+  },
+  lesson07: {
+    provider: "youtube",
+    file: "../media/lesson07.mp4",
+    youtubeId: "cIP2mhorJko",
+    driveFileId: ""
+  },
+  lesson08: {
+    provider: "youtube",
+    file: "../media/lesson08.mp4",
+    youtubeId: "3_nKI-0Vrqs",
+    driveFileId: ""
+  },
+  practice: {
+    provider: "youtube",
+    file: "../media/practice.mp4",
+    youtubeId: "WTiifK9CkS4",
+    driveFileId: ""
   }
 };
